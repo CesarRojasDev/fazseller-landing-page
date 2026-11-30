@@ -1,28 +1,332 @@
 ---
 import Logo from './Logo.astro';
+
 const links = [
-  { href: '#herramientas', label: 'Herramientas' },
-  { href: '#como-funciona', label: 'Cómo funciona' },
-  { href: '#planes', label: 'Planes' },
-  { href: '#proximamente', label: 'Próximamente' },
-  { href: '#faq', label: 'FAQ' },
+  { href: '/#herramientas', label: 'Herramientas' },
+  { href: '/#como-funciona', label: 'Cómo funciona' },
+  { href: '/#planes', label: 'Planes' },
+  { href: '/#proximamente', label: 'Próximamente' },
+  { href: '/#faq', label: 'FAQ' },
 ];
 ---
-<header class="hdr">
+
+<header class="hdr" id="site-header">
   <div class="container bar">
     <Logo />
-    <nav aria-label="Principal">
-      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+
+    <nav class="nav-desktop" aria-label="Principal">
+      {links.map((l) => (
+        <a href={l.href}>{l.label}</a>
+      ))}
     </nav>
-    <a href="#empezar" class="btn btn-primary cta">Empezar gratis</a>
+
+    <div class="auth-actions">
+      <a href="/login" class="login">Iniciar sesión</a>
+      <a href="/register" class="cta">
+        Comenzar gratis
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+
+      <button
+        class="burger"
+        type="button"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Menú móvil -->
+  <div class="mobile" id="mobile-menu" hidden>
+    <nav class="container" aria-label="Menú móvil">
+      {links.map((l) => (
+        <a href={l.href}>{l.label}</a>
+      ))}
+      <div class="mobile-actions">
+        <a href="/login" class="login-m">Iniciar sesión</a>
+        <a href="/register" class="cta cta-block">Comenzar gratis</a>
+      </div>
+    </nav>
   </div>
 </header>
+
 <style>
-  .hdr { position: sticky; top: 0; z-index: 50; backdrop-filter: saturate(160%) blur(14px); background: rgb(255 255 255 / .72); border-bottom: 1px solid rgb(227 230 243 / .7); }
-  .bar { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 1rem; }
-  nav { display: flex; gap: 2rem; }
-  nav a { font-weight: 500; font-size: .95rem; color: var(--muted); transition: color .2s; }
-  nav a:hover { color: var(--blue); }
-  .cta { padding: .75rem 1.2rem; font-size: .9rem; }
-  @media (max-width: 820px) { nav { display: none; } }
+  .hdr {
+    --hdr-blue: var(--blue, #1313f2);
+    --hdr-text: var(--ink, #0f1230);
+    --hdr-muted: var(--muted, #5b6078);
+    --hdr-line: rgb(227 230 243 / 0.9);
+
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(255 255 255 / 0.8);
+    backdrop-filter: saturate(180%) blur(16px);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  }
+
+  /* Estado al hacer scroll */
+  .hdr.scrolled {
+    border-bottom-color: var(--hdr-line);
+    box-shadow: 0 1px 0 rgb(15 18 48 / 0.02), 0 8px 24px -12px rgb(15 18 48 / 0.12);
+    background: rgb(255 255 255 / 0.9);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    gap: 1.5rem;
+    transition: height 0.25s ease;
+  }
+  .hdr.scrolled .bar {
+    height: 64px;
+  }
+
+  /* Navegación */
+  .nav-desktop {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .nav-desktop a {
+    position: relative;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.925rem;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    color: var(--hdr-muted);
+    border-radius: 8px;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+
+  .nav-desktop a::after {
+    content: '';
+    position: absolute;
+    left: 0.85rem;
+    right: 0.85rem;
+    bottom: 0.2rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--hdr-blue);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+
+  .nav-desktop a:hover {
+    color: var(--hdr-text);
+  }
+  .nav-desktop a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .nav-desktop a:focus-visible,
+  .login:focus-visible,
+  .burger:focus-visible {
+    outline: 2px solid var(--hdr-blue);
+    outline-offset: 2px;
+  }
+
+  /* Acciones */
+  .auth-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .login {
+    padding: 0.62rem 1.05rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--hdr-text);
+    border: 1px solid var(--hdr-line);
+    border-radius: 8px;
+    background: #fff;
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+  .login:hover {
+    border-color: var(--hdr-blue);
+    color: var(--hdr-blue);
+    background: rgb(19 19 242 / 0.03);
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.66rem 1.15rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--hdr-blue);
+    border: 1px solid var(--hdr-blue);
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgb(19 19 242 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.12);
+    transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  }
+  .cta svg {
+    transition: transform 0.25s ease;
+  }
+  .cta:hover {
+    background: #2020e8;
+    box-shadow: 0 6px 16px -4px rgb(19 19 242 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.14);
+    transform: translateY(-1px);
+  }
+  .cta:hover svg {
+    transform: translateX(3px);
+  }
+  .cta:focus-visible {
+    outline: 2px solid var(--hdr-blue);
+    outline-offset: 3px;
+  }
+
+  /* Botón hamburguesa */
+  .burger {
+    display: none;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--hdr-line);
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .burger span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--hdr-text);
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+  .burger[aria-expanded='true'] span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+  .burger[aria-expanded='true'] span:nth-child(2) {
+    opacity: 0;
+  }
+  .burger[aria-expanded='true'] span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  /* Menú móvil */
+  .mobile {
+    border-top: 1px solid var(--hdr-line);
+    background: rgb(255 255 255 / 0.97);
+    animation: slide 0.22s ease;
+  }
+  .mobile[hidden] {
+    display: none;
+  }
+  .mobile nav {
+    display: flex;
+    flex-direction: column;
+    padding-block: 0.75rem 1.25rem;
+  }
+  .mobile nav > a {
+    padding: 0.85rem 0.25rem;
+    font-weight: 500;
+    color: var(--hdr-text);
+    border-bottom: 1px solid var(--hdr-line);
+  }
+  .mobile-actions {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+  .login-m {
+    padding: 0.75rem;
+    text-align: center;
+    font-weight: 600;
+    color: var(--hdr-text);
+    border: 1px solid var(--hdr-line);
+    border-radius: 8px;
+  }
+  .cta-block {
+    padding: 0.8rem;
+  }
+
+  @keyframes slide {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .nav-desktop {
+      display: none;
+    }
+    .burger {
+      display: inline-flex;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .bar {
+      height: 64px;
+    }
+    /* En pantallas pequeñas, login y CTA van dentro del menú */
+    .auth-actions .login,
+    .auth-actions .cta {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hdr,
+    .bar,
+    .cta,
+    .cta svg,
+    .nav-desktop a::after,
+    .burger span,
+    .mobile {
+      transition: none;
+      animation: none;
+    }
+  }
 </style>
+
+<script>
+  const header = document.getElementById('site-header');
+  const burger = header?.querySelector<HTMLButtonElement>('.burger');
+  const menu = document.getElementById('mobile-menu');
+
+  const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const setOpen = (open: boolean) => {
+    if (!burger || !menu) return;
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    menu.hidden = !open;
+  };
+
+  burger?.addEventListener('click', () =>
+    setOpen(burger.getAttribute('aria-expanded') !== 'true')
+  );
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  window.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
+  window.matchMedia('(min-width: 901px)').addEventListener('change', () => setOpen(false));
+</script>

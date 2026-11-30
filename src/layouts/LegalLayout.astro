@@ -1,0 +1,330 @@
+---
+// Ubicación sugerida: src/layouts/LegalLayout.astro
+// Ajusta el import de Layout al layout base que ya tienes (el que incluye Header, Footer y las transiciones).
+import Layout from './Layout.astro';
+import { company } from '../data/legal';
+
+interface Props {
+  title: string;
+  description: string;
+  sections: { id: string; title: string }[];
+}
+
+const { title, description, sections } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '');
+
+const docs = [
+  { href: '/terminos', label: 'Términos y condiciones' },
+  { href: '/privacidad', label: 'Política de privacidad' },
+];
+---
+
+<Layout title={`${title} | ${company.brand}`} description={description}>
+  <main class="legal">
+    <div class="container">
+      <header class="head">
+        <a href="/" class="back">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+            <path d="M13 8H3M7 4 3 8l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Volver al inicio
+        </a>
+
+        <span class="tag">Legal</span>
+        <h1 transition:name="legal-title">{title}</h1>
+        <p class="meta">Última actualización: {company.updated}</p>
+
+        <nav class="switch" aria-label="Documentos legales">
+          {docs.map((d) => (
+            <a href={d.href} aria-current={path === d.href ? 'page' : undefined}>{d.label}</a>
+          ))}
+        </nav>
+      </header>
+
+      <div class="layout">
+        <aside class="toc" aria-label="Contenido">
+          <p class="toc-title">En esta página</p>
+          <ol>
+            {sections.map((s) => (
+              <li><a href={`#${s.id}`} data-toc={s.id}>{s.title}</a></li>
+            ))}
+          </ol>
+        </aside>
+
+        <article class="doc" transition:animate="fade">
+          <slot />
+
+          <div class="note">
+            <strong>¿Tienes dudas?</strong>
+            Escríbenos a <a href={`mailto:${company.email}`}>{company.email}</a> y te
+            ayudamos.
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .legal {
+    --l-blue: var(--blue, #1313f2);
+    --l-ink: var(--ink, #0f1230);
+    --l-muted: var(--muted, #5b6078);
+    --l-line: var(--line, #e3e6f3);
+
+    padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(4rem, 7vw, 6rem);
+  }
+
+  .head {
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
+    max-width: 760px;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--l-line);
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--l-muted);
+    transition: color 0.2s ease;
+  }
+  .back:hover {
+    color: var(--l-blue);
+  }
+
+  .tag {
+    padding: 0.28rem 0.7rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--l-blue);
+    background: rgb(19 19 242 / 0.07);
+    border-radius: 999px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4.6vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+    color: var(--l-ink);
+  }
+
+  .meta {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--l-muted);
+  }
+
+  .switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  .switch a {
+    padding: 0.5rem 0.95rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--l-muted);
+    background: #fff;
+    border: 1px solid var(--l-line);
+    border-radius: 8px;
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  .switch a:hover {
+    color: var(--l-blue);
+    border-color: var(--l-blue);
+  }
+  .switch a[aria-current='page'] {
+    color: var(--l-blue);
+    border-color: var(--l-blue);
+    background: rgb(19 19 242 / 0.05);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  /* Índice lateral */
+  .toc {
+    position: sticky;
+    top: 96px;
+    padding-left: 1rem;
+    border-left: 1px solid var(--l-line);
+  }
+  .toc-title {
+    margin: 0 0 0.9rem;
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--l-ink);
+  }
+  .toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.15rem;
+  }
+  .toc a {
+    position: relative;
+    display: block;
+    padding: 0.35rem 0;
+    font-size: 0.86rem;
+    line-height: 1.4;
+    color: var(--l-muted);
+    transition: color 0.2s ease;
+  }
+  .toc a:hover {
+    color: var(--l-ink);
+  }
+  .toc a.active {
+    color: var(--l-blue);
+    font-weight: 600;
+  }
+  .toc a.active::before {
+    content: '';
+    position: absolute;
+    left: calc(-1rem - 1px);
+    top: 0.3rem;
+    bottom: 0.3rem;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--l-blue);
+  }
+
+  /* Tipografía del documento */
+  .doc {
+    max-width: 720px;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: #2b2f4a;
+  }
+  .doc :global(section) {
+    scroll-margin-top: 96px;
+    padding-bottom: 2.25rem;
+  }
+  .doc :global(h2) {
+    margin: 0 0 0.9rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--l-ink);
+  }
+  .doc :global(h3) {
+    margin: 1.4rem 0 0.5rem;
+    font-size: 1.02rem;
+    font-weight: 650;
+    color: var(--l-ink);
+  }
+  .doc :global(p) {
+    margin: 0 0 1rem;
+  }
+  .doc :global(ul),
+  .doc :global(ol) {
+    margin: 0 0 1rem;
+    padding-left: 1.3rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+  .doc :global(li::marker) {
+    color: var(--l-blue);
+  }
+  .doc :global(a) {
+    color: var(--l-blue);
+    text-decoration: underline;
+    text-decoration-color: rgb(19 19 242 / 0.3);
+    text-underline-offset: 3px;
+  }
+  .doc :global(a:hover) {
+    text-decoration-color: var(--l-blue);
+  }
+  .doc :global(strong) {
+    color: var(--l-ink);
+    font-weight: 600;
+  }
+  .doc :global(.callout) {
+    margin: 0 0 1rem;
+    padding: 1rem 1.1rem;
+    font-size: 0.95rem;
+    background: #fafbff;
+    border: 1px solid var(--l-line);
+    border-left: 3px solid var(--l-blue);
+    border-radius: 8px;
+  }
+
+  .note {
+    margin-top: 1rem;
+    padding: 1.1rem 1.25rem;
+    font-size: 0.95rem;
+    background: #fff;
+    border: 1px solid var(--l-line);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgb(15 18 48 / 0.04);
+  }
+  .note strong {
+    display: block;
+    margin-bottom: 0.2rem;
+    color: var(--l-ink);
+  }
+
+  @media (max-width: 900px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+    .toc {
+      position: static;
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--l-line);
+      border-radius: 12px;
+      background: #fafbff;
+    }
+    .toc a.active::before {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Marca la sección visible en el índice. Se reinicia en cada navegación con View Transitions.
+  let observer: IntersectionObserver | undefined;
+
+  function initToc() {
+    observer?.disconnect();
+
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc]'));
+    if (!links.length) return;
+
+    const sections = links
+      .map((a) => document.getElementById(a.dataset.toc!))
+      .filter((el): el is HTMLElement => !!el);
+
+    observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (!visible.length) return;
+        const id = visible[0].target.id;
+        links.forEach((a) => a.classList.toggle('active', a.dataset.toc === id));
+      },
+      { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+    );
+
+    sections.forEach((s) => observer!.observe(s));
+  }
+
+  initToc();
+  document.addEventListener('astro:page-load', initToc);
+</script>

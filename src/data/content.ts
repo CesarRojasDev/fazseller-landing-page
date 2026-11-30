@@ -27,6 +27,20 @@ export const tools = [
     tag: 'En camino',
     size: 'sm',
   },
+  {
+  title: 'Compras',
+  desc: 'Registra lo que compras a tus proveedores y mantén tu stock al día.',
+  icon: 'cart',
+  tag: 'Disponible',
+  size: 'wide',
+},
+{
+  title: 'Ventas',
+  desc: 'Anota cada venta y mira cuánto ganas, sin hojas de cálculo.',
+  icon: 'chart',
+  tag: 'Disponible',
+  size: 'wide',
+},
 ] as const
 
 export const steps = [

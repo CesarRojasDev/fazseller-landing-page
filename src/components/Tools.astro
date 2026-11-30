@@ -1,93 +1,153 @@
 ---
-import Icon from './Icon.astro'
-import { tools } from '../data/content'
+import Icon from './Icon.astro';
+import { tools } from '../data/content';
+
+// Íconos propios para las herramientas nuevas (si no existen en Icon.astro)
+const customIcons: Record<string, string> = {
+  cart: 'M3 4h2l2.2 10.2a1.5 1.5 0 0 0 1.5 1.3h8.1a1.5 1.5 0 0 0 1.4-1l2-6.2H6.2M9.5 20h.01M17 20h.01',
+  chart: 'M4 19V5M4 19h16M8 15l3.5-4 3 2.5L20 7',
+};
+
+// Datos de ejemplo para las demos visuales
+const purchases = [
+  { name: 'Textil Lima', qty: '+40 u', total: 'S/ 1,200' },
+  { name: 'Calzados Norte', qty: '+24 u', total: 'S/ 2,160' },
+  { name: 'Importadora Sol', qty: '+60 u', total: 'S/ 840' },
+];
+const bars = [38, 58, 46, 74, 62, 90, 70];
+
+const has = (t: { title: string }, word: string) => t.title.toLowerCase().includes(word);
 ---
 
-<section class='section' id='herramientas'>
-  <div class='container'>
-    <div class='section-head reveal'>
-      <span class='eyebrow'>Disponible hoy</span>
+<section class="section tools" id="herramientas">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Disponible hoy</span>
       <h2>
-        Herramientas listas para <span class='grad-text'>vender desde hoy</span>
+        Herramientas listas para <span class="grad-text">vender desde hoy</span>
       </h2>
       <p>
-        Catálogos, etiquetas y SKU profesionales en minutos. Menos hojas de
-        cálculo, menos errores y más tiempo para lo que de verdad hace crecer tu
-        negocio.
+        Catálogos, etiquetas, SKU, compras y ventas en un solo lugar. Menos hojas de
+        cálculo, más tiempo para vender.
       </p>
     </div>
-    <div class='bento'>
+
+    <div class="bento">
       {
         tools
           .filter((t) => t.size !== 'sm')
           .map((t, i) => (
-          <article class={`card ${t.size} reveal`} style={`--d:${i * 90}ms`}>
-            <div class='top'>
-              <span class='ic'>
-                <Icon name={t.icon} size={26} />
-              </span>
-              <span
-                class={`badge ${t.tag === 'Disponible' ? 'badge-live' : 'badge-soon'}`}
-              >
-                {t.tag}
-              </span>
-            </div>
-            <h3>{t.title}</h3>
-            <p>{t.desc}</p>
-            {t.size === 'lg' && (
-              <div class='demo' aria-hidden='true'>
-                <div class='pg'>
-                  <i />
-                  <b />
-                  <b />
-                </div>
-                <div class='pg'>
-                  <i />
-                  <b />
-                  <b />
-                </div>
-                <div class='pg'>
-                  <i />
-                  <b />
-                  <b />
-                </div>
+            <article class={`card ${t.size} reveal`} style={`--d:${i * 90}ms`}>
+              <div class="top">
+                <span class="ic">
+                  {customIcons[t.icon] ? (
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+                      <path
+                        d={customIcons[t.icon]}
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  ) : (
+                    <Icon name={t.icon} size={22} />
+                  )}
+                </span>
+                <span class={`badge ${t.tag === 'Disponible' ? 'badge-live' : 'badge-soon'}`}>
+                  {t.tag}
+                </span>
               </div>
-            )}
-            {t.title.includes('etiquetas') && (
-              <div class='lbl' aria-hidden='true'>
-                <span>SKU-0042</span>
-                <div class='bars' />
-                <strong>$24.90</strong>
-              </div>
-            )}
-            {t.title.includes('SKU') && (
-              <div class='sku' aria-hidden='true'>
-                <code>POLO-AZL-M</code>
-                <code>POLO-AZL-L</code>
-                <code>POLO-NGR-M</code>
-              </div>
-            )}
-          </article>
-        ))
+
+              <h3>{t.title}</h3>
+              <p>{t.desc}</p>
+
+              {t.size === 'lg' && (
+                <div class="demo" aria-hidden="true">
+                  <div class="pg"><i /><b /><b /></div>
+                  <div class="pg"><i /><b /><b /></div>
+                  <div class="pg"><i /><b /><b /></div>
+                </div>
+              )}
+
+              {has(t, 'etiquetas') && (
+                <div class="lbl" aria-hidden="true">
+                  <span>SKU-0042</span>
+                  <div class="bars" />
+                  <strong>S/ 24.90</strong>
+                </div>
+              )}
+
+              {has(t, 'sku') && (
+                <div class="sku" aria-hidden="true">
+                  <code>POLO-AZL-M</code>
+                  <code>POLO-AZL-L</code>
+                  <code>POLO-NGR-M</code>
+                </div>
+              )}
+
+              {has(t, 'compras') && (
+                <ul class="mini" aria-hidden="true">
+                  {purchases.map((p) => (
+                    <li>
+                      <span class="nm">{p.name}</span>
+                      <em>{p.qty}</em>
+                      <b>{p.total}</b>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {has(t, 'ventas') && (
+                <div class="sales" aria-hidden="true">
+                  <div class="kpi">
+                    <strong>S/ 18,920</strong>
+                    <em>+14.8%</em>
+                  </div>
+                  <div class="spark">
+                    {bars.map((h) => (
+                      <i style={`height:${h}%`} />
+                    ))}
+                  </div>
+                </div>
+              )}
+            </article>
+          ))
       }
     </div>
-    <p class='more reveal'>
-      <span class='dot'></span>
-      <span>
-        <strong>Muy pronto:</strong> actualización de stock y precio y más
-        herramientas.
-        <a href='#proximamente'>Ver qué viene →</a>
-      </span>
-    </p>
+
+    <aside class="soon reveal" aria-label="Próximas herramientas">
+      <div class="soon-info">
+        <span class="soon-tag"><span class="dot"></span>Muy pronto</span>
+        <p>
+          Actualización de <strong>stock y precio</strong> y nuevas herramientas
+          para tu e-commerce.
+        </p>
+      </div>
+
+      <a href="/#proximamente" class="soon-link">
+        Ver qué viene
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </aside>
   </div>
 </section>
+
 <style>
+  .tools {
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+
   .bento {
-    margin-top: 3.2rem;
+    margin-top: clamp(1.8rem, 3.5vw, 2.4rem);
     display: grid;
     grid-template-columns: repeat(6, 1fr);
-    gap: 1.2rem;
+    gap: 1rem;
   }
+
+  /* Por defecto cada tarjeta ocupa la mitad (3 de 6 columnas) */
   .card {
     grid-column: span 3;
     position: relative;
@@ -95,9 +155,9 @@ import { tools } from '../data/content'
     background: #fff;
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    padding: 1.8rem;
+    padding: 1.4rem;
     display: grid;
-    gap: 0.8rem;
+    gap: 0.6rem;
     align-content: start;
     transition:
       transform 0.3s,
@@ -105,31 +165,22 @@ import { tools } from '../data/content'
       border-color 0.3s;
   }
   .card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
     box-shadow: var(--shadow-lg);
     border-color: #c9d0ff;
   }
+
   .card.lg {
     grid-column: span 4;
     grid-row: span 2;
+    grid-template-rows: auto auto auto 1fr;
     background: linear-gradient(160deg, #fff 40%, #eef0ff);
   }
   .card.md {
     grid-column: span 2;
   }
-  .card.sm {
-    grid-column: span 6;
-    background: var(--deep-blue);
-    border-color: var(--deep-blue);
-    color: #cfd4ff;
-  }
-  .card.sm h3 {
-    color: #fff;
-  }
-  .card.sm .ic {
-    background: rgb(255 255 255 / 0.1);
-    color: #fff;
-  }
+  /* size: 'wide' usa el valor por defecto (span 3): ideal para Compras y Ventas */
+
   .top {
     display: flex;
     align-items: center;
@@ -138,48 +189,50 @@ import { tools } from '../data/content'
   .ic {
     display: grid;
     place-items: center;
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
     background: var(--blue-soft);
     color: var(--blue);
   }
   h3 {
-    font-size: 1.35rem;
+    margin-top: 0.3rem;
+    font-size: 1.15rem;
     font-weight: 700;
-    margin-top: 0.6rem;
+    letter-spacing: -0.015em;
   }
   .card p {
+    font-size: 0.92rem;
+    line-height: 1.55;
     color: var(--muted);
     max-width: 52ch;
   }
-  .card.sm p {
-    color: #aab2e8;
-  }
 
+  /* Demo: catálogos */
   .demo {
-    margin-top: 1.4rem;
+    align-self: end;
+    margin-top: 0.6rem;
     display: flex;
-    gap: 0.9rem;
+    gap: 0.75rem;
   }
   .pg {
     flex: 1;
     background: #fff;
     border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 0.7rem;
+    border-radius: 10px;
+    padding: 0.6rem;
     display: grid;
-    gap: 0.45rem;
+    gap: 0.4rem;
     box-shadow: var(--shadow-sm);
   }
   .pg i {
     display: block;
-    aspect-ratio: 4/3;
-    border-radius: 8px;
+    aspect-ratio: 4 / 3;
+    border-radius: 7px;
     background: linear-gradient(135deg, #dfe3ff, #8f9bff);
   }
   .pg b {
-    height: 7px;
+    height: 6px;
     border-radius: 4px;
     background: var(--line);
   }
@@ -188,18 +241,20 @@ import { tools } from '../data/content'
     background: var(--blue);
     opacity: 0.6;
   }
+
+  /* Demo: etiquetas */
   .lbl {
-    margin-top: 0.8rem;
+    margin-top: 0.4rem;
     display: grid;
-    gap: 0.4rem;
-    padding: 0.8rem;
+    gap: 0.35rem;
+    padding: 0.65rem;
     border: 1px dashed #aab2e8;
-    border-radius: 12px;
-    font: 600 0.75rem var(--font-head);
+    border-radius: 10px;
+    font: 600 0.72rem var(--font-head);
     color: var(--navy);
   }
   .bars {
-    height: 26px;
+    height: 22px;
     background: repeating-linear-gradient(
       90deg,
       var(--deep-blue) 0 2px,
@@ -209,61 +264,241 @@ import { tools } from '../data/content'
     );
   }
   .lbl strong {
-    font-size: 1rem;
+    font-size: 0.95rem;
     color: var(--blue);
   }
+
+  /* Demo: SKU */
   .sku {
-    margin-top: 0.8rem;
+    margin-top: 0.4rem;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    gap: 0.35rem;
   }
   .sku code {
     font:
-      600 0.72rem 'SF Mono',
+      600 0.7rem 'SF Mono',
       ui-monospace,
       monospace;
     background: var(--blue-soft);
     color: var(--navy);
-    padding: 0.3rem 0.5rem;
-    border-radius: 8px;
+    padding: 0.25rem 0.5rem;
+    border-radius: 7px;
   }
 
-  .more {
-    margin-top: 1.6rem;
+  /* Demo: compras */
+  .mini {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    display: grid;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    overflow: hidden;
+  }
+  .mini li {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 0.8rem;
+    align-items: center;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.8rem;
+    border-top: 1px solid var(--line);
+  }
+  .mini li:first-child {
+    border-top: 0;
+  }
+  .mini .nm {
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .mini em {
+    font-style: normal;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #12894f;
+    background: #e9f8ef;
+    padding: 0.15rem 0.45rem;
+    border-radius: 999px;
+  }
+  .mini b {
+    min-width: 4.5rem;
+    text-align: right;
+    font-weight: 650;
+    color: var(--navy);
+  }
+
+  /* Demo: ventas */
+  .sales {
+    margin-top: 0.5rem;
+    display: grid;
+    gap: 0.7rem;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+  }
+  .kpi {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  .kpi strong {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+  }
+  .kpi em {
+    font-style: normal;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #12894f;
+  }
+  .spark {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.4rem;
+    height: 56px;
+  }
+  .spark i {
+    flex: 1;
+    border-radius: 4px 4px 2px 2px;
+    background: linear-gradient(180deg, #8f9bff, #dfe3ff);
+  }
+  .spark i:nth-child(6) {
+    background: linear-gradient(180deg, var(--blue), #8f9bff);
+  }
+
+  /* Franja "Muy pronto" */
+  .soon {
+    margin-top: 1.2rem;
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 0.7rem;
-    padding: 0.9rem 1.2rem;
-    border-radius: 14px;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    flex-wrap: wrap;
+    padding: 0.9rem 1.1rem 0.9rem 1.2rem;
+    border-radius: 12px;
     background: var(--accent-soft);
     border: 1px solid var(--accent-line);
     color: var(--accent-ink);
-    font-size: 0.95rem;
   }
-  .more a {
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 3px;
+
+  .soon-info {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+  }
+
+  .soon-info p {
+    margin: 0;
+    font-size: 0.93rem;
+    line-height: 1.5;
+  }
+
+  .soon-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     white-space: nowrap;
+    background: #fff;
+    border: 1px solid var(--accent-line);
+    border-radius: 999px;
   }
+
   .dot {
-    flex: none;
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     background: var(--accent);
     box-shadow: 0 0 0 3px rgb(255 138 61 / 0.25);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    50% {
+      box-shadow: 0 0 0 6px rgb(255 138 61 / 0);
+    }
+  }
+
+  .soon-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.95rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--accent-ink);
+    background: #fff;
+    border: 1px solid var(--accent-line);
+    border-radius: 8px;
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .soon-link svg {
+    transition: transform 0.25s ease;
+  }
+  .soon-link:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px -6px rgb(255 138 61 / 0.5);
+  }
+  .soon-link:hover svg {
+    transform: translateX(3px);
+  }
+  .soon-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
 
   @media (max-width: 900px) {
     .card,
     .card.lg,
-    .card.md,
-    .card.sm {
+    .card.md {
       grid-column: span 6;
       grid-row: auto;
+    }
+    .card.lg {
+      grid-template-rows: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .soon {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .soon-link {
+      justify-content: center;
+    }
+    .mini li {
+      grid-template-columns: 1fr auto;
+    }
+    .mini li em {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card,
+    .soon-link,
+    .soon-link svg {
+      transition: none;
+    }
+    .card:hover {
+      transform: none;
+    }
+    .dot {
+      animation: none;
     }
   }
 </style>

@@ -1,0 +1,217 @@
+---
+// Ubicación sugerida: src/pages/terminos.astro
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { company } from '../data/legal';
+
+const sections = [
+  { id: 'aceptacion', title: 'Aceptación de los términos' },
+  { id: 'servicio', title: 'Qué es FazSeller' },
+  { id: 'cuenta', title: 'Tu cuenta' },
+  { id: 'planes', title: 'Planes, pagos y cancelación' },
+  { id: 'uso', title: 'Uso aceptable' },
+  { id: 'contenido', title: 'Tu contenido y tus datos' },
+  { id: 'propiedad', title: 'Propiedad intelectual' },
+  { id: 'proximamente', title: 'Funciones en desarrollo' },
+  { id: 'disponibilidad', title: 'Disponibilidad y soporte' },
+  { id: 'responsabilidad', title: 'Limitación de responsabilidad' },
+  { id: 'terminacion', title: 'Suspensión y terminación' },
+  { id: 'cambios', title: 'Cambios en estos términos' },
+  { id: 'ley', title: 'Ley aplicable y reclamos' },
+  { id: 'contacto', title: 'Contacto' },
+];
+---
+
+<LegalLayout
+  title="Términos y condiciones"
+  description={`Condiciones de uso de ${company.brand}: cuentas, planes, uso aceptable y responsabilidades.`}
+  sections={sections}
+>
+  <p class="callout">
+    Al crear una cuenta o usar {company.brand} aceptas estos términos. Léelos con calma: están
+    escritos para que sean claros.
+  </p>
+
+  <section id="aceptacion">
+    <h2>1. Aceptación de los términos</h2>
+    <p>
+      Estos Términos y condiciones regulan el acceso y uso del sitio web, la plataforma y las
+      herramientas de <strong>{company.brand}</strong> (en adelante, el "Servicio"), ofrecidos por
+      {company.legalName}, con RUC {company.ruc} y domicilio en {company.address} (en adelante,
+      "{company.brand}", "nosotros").
+    </p>
+    <p>
+      Si usas el Servicio en nombre de una empresa, declaras que tienes autoridad para obligarla.
+      Si no estás de acuerdo con estos términos, no uses el Servicio.
+    </p>
+  </section>
+
+  <section id="servicio">
+    <h2>2. Qué es FazSeller</h2>
+    <p>
+      {company.brand} es un conjunto de herramientas para vendedores de e-commerce que ayuda a
+      organizar productos, catálogos, etiquetas y SKU, y a llevar el control de compras y ventas.
+      Algunas funciones pueden estar disponibles solo en ciertos planes.
+    </p>
+    <p>
+      {company.brand} es una herramienta de apoyo a la gestión. No es una plataforma de venta ni
+      un servicio contable, tributario o legal, y no reemplaza el asesoramiento profesional.
+    </p>
+  </section>
+
+  <section id="cuenta">
+    <h2>3. Tu cuenta</h2>
+    <ul>
+      <li>Debes ser mayor de 18 años y tener capacidad legal para contratar.</li>
+      <li>Debes brindar información verdadera, completa y actualizada al registrarte.</li>
+      <li>
+        Eres responsable de mantener la confidencialidad de tu contraseña y de toda la actividad
+        que ocurra en tu cuenta.
+      </li>
+      <li>
+        Avísanos de inmediato a <a href={`mailto:${company.email}`}>{company.email}</a> si crees
+        que alguien accedió a tu cuenta sin autorización.
+      </li>
+    </ul>
+  </section>
+
+  <section id="planes">
+    <h2>4. Planes, pagos y cancelación</h2>
+    <p>
+      Puedes empezar con un plan gratuito, sujeto a los límites indicados en la sección de planes
+      del sitio. Los planes de pago se cobran por adelantado según el período elegido (mensual o
+      anual) e incluyen los impuestos que correspondan.
+    </p>
+    <ul>
+      <li>
+        <strong>Renovación:</strong> los planes de pago se renuevan automáticamente al final de
+        cada período, salvo que los canceles antes.
+      </li>
+      <li>
+        <strong>Cancelación:</strong> puedes cancelar cuando quieras desde tu cuenta. Mantendrás
+        el acceso hasta el final del período ya pagado.
+      </li>
+      <li>
+        <strong>Reembolsos:</strong> salvo que la ley indique lo contrario, los pagos realizados
+        no son reembolsables por períodos ya iniciados.
+      </li>
+      <li>
+        <strong>Cambios de precio:</strong> podemos modificar los precios y te avisaremos con
+        anticipación razonable. El nuevo precio aplica desde la siguiente renovación.
+      </li>
+    </ul>
+  </section>
+
+  <section id="uso">
+    <h2>5. Uso aceptable</h2>
+    <p>Te comprometes a usar el Servicio de forma lícita y a no:</p>
+    <ul>
+      <li>Usarlo para vender o promover productos ilegales, falsificados o prohibidos.</li>
+      <li>Intentar acceder sin autorización a sistemas, cuentas o datos de otras personas.</li>
+      <li>Interferir con el funcionamiento del Servicio, o sobrecargarlo con acciones automatizadas abusivas.</li>
+      <li>Copiar, revender o sublicenciar el Servicio sin nuestro permiso por escrito.</li>
+      <li>Subir contenido que infrinja derechos de terceros o la ley aplicable.</li>
+    </ul>
+  </section>
+
+  <section id="contenido">
+    <h2>6. Tu contenido y tus datos</h2>
+    <p>
+      Los productos, catálogos, imágenes, precios y demás información que cargues
+      ("Tu contenido") siguen siendo tuyos. Nos otorgas una licencia limitada, no exclusiva y
+      revocable para almacenarlo y procesarlo únicamente con el fin de prestarte el Servicio.
+    </p>
+    <p>
+      Eres responsable de la legalidad de Tu contenido y de contar con los derechos necesarios
+      para usarlo. El tratamiento de datos personales se rige por nuestra
+      <a href="/privacidad">Política de privacidad</a>.
+    </p>
+  </section>
+
+  <section id="propiedad">
+    <h2>7. Propiedad intelectual</h2>
+    <p>
+      El Servicio, incluyendo su software, diseño, marcas, logotipos y documentación, es de
+      propiedad de {company.brand} o de sus licenciantes y está protegido por las leyes de
+      propiedad intelectual. Estos términos no te transfieren ningún derecho sobre ellos, salvo
+      el derecho limitado de uso del Servicio mientras tu cuenta esté activa.
+    </p>
+  </section>
+
+  <section id="proximamente">
+    <h2>8. Funciones en desarrollo</h2>
+    <p>
+      Algunas funciones se anuncian como "Próximamente" o "Pronto". Son planes de trabajo, no
+      compromisos de entrega: pueden cambiar, retrasarse o no llegar a lanzarse, y no
+      constituyen una promesa para contratar el Servicio.
+    </p>
+  </section>
+
+  <section id="disponibilidad">
+    <h2>9. Disponibilidad y soporte</h2>
+    <p>
+      Hacemos un esfuerzo razonable por mantener el Servicio disponible, pero no garantizamos que
+      funcione sin interrupciones o errores. Podemos realizar mantenimientos y actualizaciones, y
+      procuraremos avisarte cuando sean relevantes. El soporte se brinda por los canales
+      indicados en el sitio, según tu plan.
+    </p>
+  </section>
+
+  <section id="responsabilidad">
+    <h2>10. Limitación de responsabilidad</h2>
+    <p>
+      El Servicio se ofrece "tal cual" y "según disponibilidad". En la máxima medida permitida
+      por la ley, {company.brand} no será responsable por daños indirectos, lucro cesante, pérdida
+      de ventas o de datos derivados del uso o de la imposibilidad de uso del Servicio.
+    </p>
+    <p>
+      Nuestra responsabilidad total frente a ti no superará el monto que hayas pagado por el
+      Servicio en los 12 meses anteriores al hecho que originó el reclamo. Nada de lo anterior
+      limita responsabilidades que la ley no permita limitar.
+    </p>
+    <p>
+      Eres responsable de revisar la información que gestionas en {company.brand} (precios,
+      stock, cifras de compras y ventas) antes de tomar decisiones comerciales o tributarias.
+    </p>
+  </section>
+
+  <section id="terminacion">
+    <h2>11. Suspensión y terminación</h2>
+    <p>
+      Puedes dejar de usar el Servicio y cerrar tu cuenta cuando quieras. Podemos suspender o
+      cerrar tu cuenta si incumples estos términos, si hay riesgo de seguridad o fraude, o si lo
+      exige la ley, avisándote cuando sea posible. Tras el cierre, podrás solicitar la
+      exportación de tus datos dentro de un plazo razonable antes de que sean eliminados.
+    </p>
+  </section>
+
+  <section id="cambios">
+    <h2>12. Cambios en estos términos</h2>
+    <p>
+      Podemos actualizar estos términos. Publicaremos la versión vigente con su fecha y, si el
+      cambio es importante, te lo notificaremos por correo o dentro del Servicio. Si sigues
+      usando {company.brand} después de la actualización, entendemos que aceptas los nuevos
+      términos.
+    </p>
+  </section>
+
+  <section id="ley">
+    <h2>13. Ley aplicable y reclamos</h2>
+    <p>
+      Estos términos se rigen por las leyes de la República del {company.country}. Para cualquier
+      controversia, las partes se someten a los jueces y tribunales de {company.jurisdiction},
+      sin perjuicio de los derechos que la ley otorgue a los consumidores.
+    </p>
+    <p>
+      Puedes presentar un reclamo o queja en nuestro
+      <a href={company.complaintsBookUrl}>Libro de Reclamaciones virtual</a>.
+    </p>
+  </section>
+
+  <section id="contacto">
+    <h2>14. Contacto</h2>
+    <p>
+      Para consultas sobre estos términos, escríbenos a
+      <a href={`mailto:${company.email}`}>{company.email}</a>.
+    </p>
+  </section>
+</LegalLayout>

@@ -1,13 +1,18 @@
 ---
 import Icon from './Icon.astro'
-const chips = [
-  'Fácil de usar',
-  'Listo en minutos',
-  'Para todos los niveles',
-]
+
+const chips = ['Fácil de usar', 'Listo en minutos', 'Para todos los niveles']
+
+// Íconos propios (SVG) para las opciones nuevas, así no dependes de Icon.astro
+const cartPath =
+  'M3 4h2l2.2 10.2a1.5 1.5 0 0 0 1.5 1.3h8.1a1.5 1.5 0 0 0 1.4-1l2-6.2H6.2M9.5 20h.01M17 20h.01'
+const salesPath = 'M4 19V5M4 19h16M8 15l3.5-4 3 2.5L20 7'
+
 const floaters = [
   { icon: 'book', label: 'Catálogos', cls: 'f1' },
   { icon: 'label', label: 'Etiquetas', cls: 'f2' },
+  { path: cartPath, label: 'Compras', cls: 'f5' },
+  { path: salesPath, label: 'Ventas', cls: 'f6' },
   { icon: 'barcode', label: 'SKU', cls: 'f3' },
   { icon: 'sync', label: 'Stock y precio', cls: 'f4', soon: true },
 ]
@@ -18,68 +23,87 @@ const floaters = [
   <div class='grid-bg' aria-hidden='true'></div>
   <div class='container wrap'>
     <div class='copy'>
-      <span class='eyebrow reveal'
-        ><Icon name='bolt' size={14} /> Herramientas para sellers</span
-      >
+      <span class='eyebrow reveal'>
+        <Icon name='bolt' size={14} /> Herramientas para sellers
+      </span>
+
       <h1 class='reveal' style='--d:80ms'>
-        Crea. Organiza.<br /><span class='grad-text'>Vende más.</span>
+        Tu negocio no cabe
+        <br />
+        en un Excel. <span class='grad-text'>Hazlo crecer.</span>
       </h1>
-      <p class='lead reveal' style='--d:160ms'>FazSeller es todo lo que necesitas para organizar tus productos y simplificar tu trabajo como seller en un solo lugar.</p>
+
+      <p class='lead reveal' style='--d:160ms'>
+        Todo lo que necesitas para <strong>vender mejor</strong>, sin saltar
+        entre mil herramientas. Productos, compras, ventas y más, en un solo
+        lugar.
+      </p>
       <div class='actions reveal' style='--d:240ms' id='empezar'>
-        <a href='#planes' class='btn btn-primary'
-          >Ver Planes <Icon name='arrow' size={18} /></a
-        >
-        <a href='#herramientas' class='btn btn-secondary'>Ver herramientas</a>
+        <a href='#planes' class='cta'>
+          Ver Planes <Icon name='arrow' size={18} />
+        </a>
+        <a href='#herramientas' class='ghost'>
+          Ver herramientas
+        </a>
       </div>
       <ul class='chips reveal' style='--d:320ms'>
-        {
-          chips.map((c) => (
-            <li>
-              <Icon name='check' size={16} /> {c}
-            </li>
-          ))
-        }
+        {chips.map((c) => (
+          <li>
+            <Icon name='check' size={16} /> {c}
+          </li>
+        ))}
       </ul>
     </div>
 
     <div class='visual reveal' style='--d:200ms' aria-hidden='true'>
       <div class='plate'>
         <div class='core'>
-          <svg width='84' height='84' viewBox='0 0 40 40' fill='none'
-            ><path d='M25 2 6 23h11l-4 15L34 15H22z' fill='url(#hg)'
-            ></path><defs
-              ><linearGradient
+          <svg width='84' height='84' viewBox='0 0 40 40' fill='none'>
+            <path d='M25 2 6 23h11l-4 15L34 15H22z' fill='url(#hg)'></path>
+            <defs>
+              <linearGradient
                 id='hg'
                 x1='6'
                 y1='2'
                 x2='34'
                 y2='38'
                 gradientUnits='userSpaceOnUse'
-                ><stop stop-color='#5a6bff'></stop><stop
-                  offset='1'
-                  stop-color='#1313F2'></stop></linearGradient
-              ></defs
-            ></svg
-          >
+              >
+                <stop stop-color='#5a6bff'></stop>
+                <stop offset='1' stop-color='#1313F2'></stop>
+              </linearGradient>
+            </defs>
+          </svg>
         </div>
       </div>
-      {
-        floaters.map((f) => (
-          <div class={`float ${f.cls}`}>
-            <span class='ic'>
+      {floaters.map((f) => (
+        <div class={`float ${f.cls}`}>
+          <span class='ic'>
+            {f.icon ? (
               <Icon name={f.icon} size={22} />
-            </span>
-            <span>{f.label}</span>
-            {f.soon && <em>Pronto</em>}
-          </div>
-        ))
-      }
+            ) : (
+              <svg viewBox='0 0 24 24' width='22' height='22' fill='none'>
+                <path
+                  d={f.path}
+                  stroke='currentColor'
+                  stroke-width='1.7'
+                  stroke-linecap='round'
+                  stroke-linejoin='round'
+                />
+              </svg>
+            )}
+          </span>
+          <span>{f.label}</span>
+          {f.soon && <em>Pronto</em>}
+        </div>
+      ))}
       <svg class='lines' viewBox='0 0 520 520' fill='none'>
         <path
-          d='M260 260 120 110M260 260 410 150M260 260 100 400M260 260 420 410'
+          d='M260 260 120 90M260 260 410 90M260 260 70 260M260 260 450 260M260 260 110 430M260 260 420 440'
           stroke='#1313F2'
           stroke-opacity='.25'
-          stroke-dasharray='4 6'></path>
+          stroke-dasharray='4 6'
+        ></path>
       </svg>
     </div>
   </div>
@@ -142,11 +166,72 @@ const floaters = [
     color: var(--muted);
     max-width: 540px;
   }
+  .lead strong {
+    color: var(--ink, #0f1230);
+    font-weight: 600;
+  }
+
+  /* Botones: mismo diseño que el header */
   .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.9rem;
+    gap: 0.75rem;
   }
+  .cta,
+  .ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.35rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 8px;
+    transition:
+      background 0.25s ease,
+      border-color 0.25s ease,
+      color 0.2s ease,
+      box-shadow 0.25s ease,
+      transform 0.25s ease;
+  }
+  .cta {
+    color: #fff;
+    background: #1313f2;
+    border: 1px solid #1313f2;
+    box-shadow:
+      0 1px 2px rgb(19 19 242 / 0.25),
+      inset 0 1px 0 rgb(255 255 255 / 0.12);
+  }
+  .cta :global(svg) {
+    transition: transform 0.25s ease;
+  }
+  .cta:hover {
+    background: #2020e8;
+    border-color: #2020e8;
+    transform: translateY(-1px);
+    box-shadow:
+      0 8px 20px -6px rgb(19 19 242 / 0.45),
+      inset 0 1px 0 rgb(255 255 255 / 0.14);
+  }
+  .cta:hover :global(svg) {
+    transform: translateX(3px);
+  }
+  .ghost {
+    color: var(--ink, #0f1230);
+    background: #fff;
+    border: 1px solid var(--line, #e3e6f3);
+  }
+  .ghost:hover {
+    color: #1313f2;
+    border-color: #1313f2;
+    background: rgb(19 19 242 / 0.03);
+  }
+  .cta:focus-visible,
+  .ghost:focus-visible {
+    outline: 2px solid #1313f2;
+    outline-offset: 3px;
+  }
+
   .chips {
     list-style: none;
     margin: 0;
@@ -231,23 +316,35 @@ const floaters = [
     padding: 0.25rem 0.45rem;
     border-radius: 999px;
   }
+
+  /* 6 insignias distribuidas alrededor de la placa */
   .f1 {
-    top: 6%;
-    left: 2%;
+    top: 2%;
+    left: 4%;
     animation-delay: -1s;
   }
   .f2 {
-    top: 14%;
-    right: -2%;
+    top: 4%;
+    right: 2%;
     animation-delay: -2.5s;
   }
+  .f5 {
+    top: 44%;
+    left: -4%;
+    animation-delay: -1.8s;
+  }
+  .f6 {
+    top: 46%;
+    right: -4%;
+    animation-delay: -3.4s;
+  }
   .f3 {
-    bottom: 10%;
-    left: -2%;
+    bottom: 6%;
+    left: 2%;
     animation-delay: -4s;
   }
   .f4 {
-    bottom: 4%;
+    bottom: 2%;
     right: 2%;
     animation-delay: -3s;
   }
@@ -272,13 +369,54 @@ const floaters = [
       grid-template-columns: 1fr;
     }
     .visual {
-      max-width: 400px;
+      max-width: 440px;
     }
     .f2 {
       right: 0;
     }
     .f3 {
       left: 0;
+    }
+    .f5 {
+      left: -2%;
+    }
+    .f6 {
+      right: -2%;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .float {
+      gap: 0.4rem;
+      padding: 0.4rem 0.6rem 0.4rem 0.4rem;
+      font-size: 0.72rem;
+      border-radius: 12px;
+    }
+    .float .ic {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+    }
+    .float .ic :global(svg) {
+      width: 16px;
+      height: 16px;
+    }
+    .actions .cta,
+    .actions .ghost {
+      flex: 1 1 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mesh,
+    .plate,
+    .float {
+      animation: none;
+    }
+    .cta,
+    .ghost,
+    .cta :global(svg) {
+      transition: none;
     }
   }
 </style>

@@ -1,0 +1,191 @@
+---
+// Ubicación sugerida: src/pages/privacidad.astro
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { company } from '../data/legal';
+
+const sections = [
+  { id: 'responsable', title: 'Quién es el responsable' },
+  { id: 'datos', title: 'Qué datos recopilamos' },
+  { id: 'finalidades', title: 'Para qué los usamos' },
+  { id: 'base', title: 'Base de legitimación' },
+  { id: 'compartir', title: 'Con quién los compartimos' },
+  { id: 'transferencias', title: 'Transferencias internacionales' },
+  { id: 'conservacion', title: 'Cuánto tiempo los conservamos' },
+  { id: 'seguridad', title: 'Seguridad' },
+  { id: 'derechos', title: 'Tus derechos' },
+  { id: 'cookies', title: 'Cookies' },
+  { id: 'menores', title: 'Menores de edad' },
+  { id: 'cambios', title: 'Cambios en esta política' },
+  { id: 'contacto', title: 'Contacto' },
+];
+---
+
+<LegalLayout
+  title="Política de privacidad"
+  description={`Cómo ${company.brand} recopila, usa y protege tus datos personales.`}
+  sections={sections}
+>
+  <p class="callout">
+    Tu información es tuya. Aquí te explicamos qué datos tratamos, para qué, y cómo puedes
+    ejercer tus derechos, conforme a la Ley N.° 29733, Ley de Protección de Datos Personales del
+    Perú, y su reglamento.
+  </p>
+
+  <section id="responsable">
+    <h2>1. Quién es el responsable</h2>
+    <p>
+      El titular del banco de datos y responsable del tratamiento es {company.legalName}, con RUC
+      {company.ruc} y domicilio en {company.address}. Puedes contactarnos en
+      <a href={`mailto:${company.privacyEmail}`}>{company.privacyEmail}</a>.
+    </p>
+  </section>
+
+  <section id="datos">
+    <h2>2. Qué datos recopilamos</h2>
+    <h3>Datos que nos das</h3>
+    <ul>
+      <li><strong>Cuenta:</strong> nombre, correo electrónico y contraseña (almacenada de forma cifrada).</li>
+      <li>
+        <strong>Contenido de tu negocio:</strong> productos, SKU, precios, stock, catálogos,
+        etiquetas, y registros de compras y ventas que cargues.
+      </li>
+      <li><strong>Facturación:</strong> datos necesarios para procesar pagos y emitir comprobantes.</li>
+      <li><strong>Soporte:</strong> los mensajes que nos envías.</li>
+    </ul>
+    <h3>Datos que se generan al usar el Servicio</h3>
+    <ul>
+      <li>Datos técnicos: dirección IP, tipo de dispositivo y navegador, idioma y páginas visitadas.</li>
+      <li>Datos de uso: funciones utilizadas y registros de actividad para seguridad y mejora del producto.</li>
+    </ul>
+    <p>
+      No recopilamos datos sensibles ni los necesitamos para prestar el Servicio. Te pedimos no
+      cargarlos en la plataforma.
+    </p>
+  </section>
+
+  <section id="finalidades">
+    <h2>3. Para qué los usamos</h2>
+    <ul>
+      <li>Crear y administrar tu cuenta, y prestarte el Servicio.</li>
+      <li>Procesar pagos, gestionar planes y emitir comprobantes.</li>
+      <li>Brindarte soporte y responder tus consultas.</li>
+      <li>Mantener la seguridad, prevenir fraudes y cumplir obligaciones legales.</li>
+      <li>Mejorar el producto mediante análisis de uso, de forma agregada cuando sea posible.</li>
+      <li>
+        Enviarte comunicaciones sobre el Servicio y, solo si lo autorizas, novedades y ofertas.
+        Puedes darte de baja en cualquier momento.
+      </li>
+    </ul>
+  </section>
+
+  <section id="base">
+    <h2>4. Base de legitimación</h2>
+    <p>
+      Tratamos tus datos con tu <strong>consentimiento</strong>, para ejecutar la relación
+      contractual contigo (prestarte el Servicio), para cumplir obligaciones legales, y por
+      nuestro interés legítimo en la seguridad y mejora del Servicio, siempre respetando tus
+      derechos.
+    </p>
+  </section>
+
+  <section id="compartir">
+    <h2>5. Con quién los compartimos</h2>
+    <p>No vendemos tus datos personales. Solo los compartimos con:</p>
+    <ul>
+      <li>
+        <strong>Proveedores que nos ayudan a operar</strong> (alojamiento, base de datos,
+        procesamiento de pagos, correo electrónico, analítica y soporte), que tratan los datos
+        solo siguiendo nuestras instrucciones.
+      </li>
+      <li><strong>Autoridades</strong>, cuando una norma o requerimiento legal válido lo exija.</li>
+      <li>
+        <strong>Terceros en una reorganización empresarial</strong> (fusión o venta del negocio),
+        manteniendo el mismo nivel de protección.
+      </li>
+    </ul>
+  </section>
+
+  <section id="transferencias">
+    <h2>6. Transferencias internacionales</h2>
+    <p>
+      Algunos proveedores pueden almacenar o procesar datos fuera del Perú. En esos casos nos
+      aseguramos de que ofrezcan un nivel adecuado de protección, mediante contratos y medidas de
+      seguridad acordes a la normativa aplicable.
+    </p>
+  </section>
+
+  <section id="conservacion">
+    <h2>7. Cuánto tiempo los conservamos</h2>
+    <p>
+      Conservamos tus datos mientras tu cuenta esté activa. Al cerrarla, los eliminamos o
+      anonimizamos en un plazo razonable, salvo los que debamos guardar por obligaciones legales,
+      contables o para la defensa ante reclamos.
+    </p>
+  </section>
+
+  <section id="seguridad">
+    <h2>8. Seguridad</h2>
+    <p>
+      Aplicamos medidas técnicas y organizativas razonables, como cifrado en tránsito, control de
+      accesos y copias de respaldo. Ningún sistema es completamente infalible, por lo que te
+      recomendamos usar una contraseña única y segura, y avisarnos de cualquier incidente.
+    </p>
+  </section>
+
+  <section id="derechos">
+    <h2>9. Tus derechos</h2>
+    <p>Como titular de tus datos, puedes ejercer en cualquier momento tus derechos de:</p>
+    <ul>
+      <li><strong>Acceso:</strong> saber qué datos tuyos tratamos.</li>
+      <li><strong>Rectificación:</strong> actualizar o corregir datos inexactos.</li>
+      <li><strong>Cancelación:</strong> solicitar la supresión de tus datos.</li>
+      <li><strong>Oposición:</strong> oponerte a ciertos tratamientos.</li>
+      <li><strong>Revocar tu consentimiento</strong> cuando este sea la base del tratamiento.</li>
+    </ul>
+    <p>
+      Para ejercerlos, escríbenos a
+      <a href={`mailto:${company.privacyEmail}`}>{company.privacyEmail}</a> indicando tu
+      solicitud y adjuntando un documento que acredite tu identidad. Responderemos dentro de los
+      plazos que establece la ley.
+    </p>
+    <p>
+      Si consideras que no atendimos tu solicitud, puedes acudir a la Autoridad Nacional de
+      Protección de Datos Personales del Ministerio de Justicia y Derechos Humanos.
+    </p>
+  </section>
+
+  <section id="cookies">
+    <h2>10. Cookies</h2>
+    <p>
+      Usamos cookies y tecnologías similares para que el sitio funcione (por ejemplo, mantener tu
+      sesión iniciada), recordar preferencias y entender cómo se usa el Servicio. Puedes
+      configurar o bloquear las cookies desde tu navegador, aunque algunas funciones podrían
+      dejar de funcionar correctamente.
+    </p>
+  </section>
+
+  <section id="menores">
+    <h2>11. Menores de edad</h2>
+    <p>
+      {company.brand} está dirigido a personas mayores de 18 años. No recopilamos
+      intencionalmente datos de menores. Si detectamos que lo hicimos, los eliminaremos.
+    </p>
+  </section>
+
+  <section id="cambios">
+    <h2>12. Cambios en esta política</h2>
+    <p>
+      Podemos actualizar esta política para reflejar cambios en el Servicio o en la normativa.
+      Publicaremos la versión vigente con su fecha y, si el cambio es importante, te lo
+      avisaremos por correo o dentro del Servicio.
+    </p>
+  </section>
+
+  <section id="contacto">
+    <h2>13. Contacto</h2>
+    <p>
+      Para cualquier consulta sobre privacidad, escríbenos a
+      <a href={`mailto:${company.privacyEmail}`}>{company.privacyEmail}</a>.
+    </p>
+  </section>
+</LegalLayout>
