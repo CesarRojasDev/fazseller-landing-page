@@ -3,7 +3,11 @@ import Logo from './Logo.astro';
 
 const year = new Date().getFullYear();
 
-// TODO: reemplaza los href por los enlaces reales de FazSeller
+// TODO: reemplazar por los datos reales de contacto
+const whatsapp = 'https://wa.me/51999999999';
+const email = 'contacto@fazseller.com';
+
+// TODO: deja solo las redes que ya existan y reemplaza los href por los reales
 const socials = [
   {
     name: 'Instagram',
@@ -36,20 +40,22 @@ const columns = [
   {
     title: 'Producto',
     links: [
-      { href: '#herramientas', label: 'Herramientas' },
-      { href: '#como-funciona', label: 'Cómo funciona' },
-      { href: '#planes', label: 'Planes' },
-      { href: '#proximamente', label: 'Próximamente' },
+      { href: '/#herramientas', label: 'Herramientas' },
+      { href: '/#como-funciona', label: 'Cómo funciona' },
+      { href: '/#planes', label: 'Planes' },
+      { href: '/#proximamente', label: 'Próximamente' },
     ],
   },
   {
     title: 'Soporte',
     links: [
-      { href: '#faq', label: 'Preguntas frecuentes' },
-      { href: 'mailto:hola@fazseller.com', label: 'Contacto' },
+      { href: '/#faq', label: 'Preguntas frecuentes' },
+      { href: whatsapp, label: 'WhatsApp' },
+      { href: `mailto:${email}`, label: 'Correo' },
     ],
   },
   {
+    // TODO: quita esta columna si aún no existen /login y /register
     title: 'Tu cuenta',
     links: [
       { href: '/login', label: 'Iniciar sesión' },
@@ -63,7 +69,7 @@ const columns = [
   <div class="container top">
     <div class="brand">
       <Logo />
-      <p>Herramientas que ahorran tiempo a los sellers de e-commerce.</p>
+      <p>Catálogos, etiquetas y SKU para vender hoy. Stock y precio, muy pronto.</p>
 
       <div class="social" aria-label="Redes sociales">
         <span class="s-title">Síguenos</span>
@@ -116,7 +122,7 @@ const columns = [
 <style>
   .ftr {
     --f-blue: var(--blue, #1313f2);
-    --f-ink: var(--ink, #0f1230);
+    --f-ink: var(--deep-blue, #00051b);
     --f-muted: var(--muted, #5b6078);
     --f-line: var(--line, #e3e6f3);
 

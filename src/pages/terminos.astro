@@ -1,217 +1,841 @@
 ---
-// Ubicación sugerida: src/pages/terminos.astro
 import LegalLayout from '../layouts/LegalLayout.astro';
 import { company } from '../data/legal';
 
 const sections = [
   { id: 'aceptacion', title: 'Aceptación de los términos' },
-  { id: 'servicio', title: 'Qué es FazSeller' },
-  { id: 'cuenta', title: 'Tu cuenta' },
+  { id: 'servicio', title: 'Descripción del servicio' },
+  { id: 'cuenta', title: 'Registro y seguridad de la cuenta' },
   { id: 'planes', title: 'Planes, pagos y cancelación' },
   { id: 'uso', title: 'Uso aceptable' },
-  { id: 'contenido', title: 'Tu contenido y tus datos' },
+  { id: 'integraciones', title: 'Integraciones y servicios de terceros' },
+  { id: 'contenido', title: 'Contenido y datos del cliente' },
+  { id: 'privacidad', title: 'Protección de datos personales' },
+  { id: 'ia', title: 'Funciones de inteligencia artificial' },
   { id: 'propiedad', title: 'Propiedad intelectual' },
   { id: 'proximamente', title: 'Funciones en desarrollo' },
   { id: 'disponibilidad', title: 'Disponibilidad y soporte' },
-  { id: 'responsabilidad', title: 'Limitación de responsabilidad' },
+  { id: 'responsabilidad', title: 'Responsabilidades y limitaciones' },
   { id: 'terminacion', title: 'Suspensión y terminación' },
-  { id: 'cambios', title: 'Cambios en estos términos' },
-  { id: 'ley', title: 'Ley aplicable y reclamos' },
+  { id: 'cambios', title: 'Modificaciones de los términos' },
+  { id: 'ley', title: 'Legislación aplicable y reclamaciones' },
   { id: 'contacto', title: 'Contacto' },
 ];
 ---
 
 <LegalLayout
   title="Términos y condiciones"
-  description={`Condiciones de uso de ${company.brand}: cuentas, planes, uso aceptable y responsabilidades.`}
+  description={`Conoce las condiciones de acceso, contratación y uso de ${company.brand}, su plataforma SaaS, integraciones y funcionalidades.`}
   sections={sections}
 >
   <p class="callout">
-    Al crear una cuenta o usar {company.brand} aceptas estos términos. Léelos con calma: están
-    escritos para que sean claros.
+    Estos términos explican las condiciones bajo las cuales puedes utilizar
+    {` ${company.brand}`}. Nuestro objetivo es ofrecer un servicio transparente,
+    proteger tu información y establecer claramente las responsabilidades
+    de ambas partes.
+  </p>
+
+  <p>
+    <strong>Última actualización:</strong> 11 de diciembre de 2026.
   </p>
 
   <section id="aceptacion">
     <h2>1. Aceptación de los términos</h2>
+
     <p>
-      Estos Términos y condiciones regulan el acceso y uso del sitio web, la plataforma y las
-      herramientas de <strong>{company.brand}</strong> (en adelante, el "Servicio"), ofrecidos por
-      {company.legalName}, con RUC {company.ruc} y domicilio en {company.address} (en adelante,
-      "{company.brand}", "nosotros").
+      Los presentes Términos y condiciones regulan el acceso y uso del sitio web,
+      las aplicaciones, la plataforma y los servicios digitales de
+      <strong> {company.brand}</strong> (en adelante, el "Servicio"), operados por
+      <strong> {company.legalName}</strong>, identificado con RUC
+      <strong> {company.ruc}</strong>, con domicilio en
+      <strong> {company.address}</strong> (en adelante, "{company.brand}",
+      "nosotros" o "el proveedor").
     </p>
+
     <p>
-      Si usas el Servicio en nombre de una empresa, declaras que tienes autoridad para obligarla.
-      Si no estás de acuerdo con estos términos, no uses el Servicio.
+      Al registrarte, contratar un plan o utilizar el Servicio, declaras que
+      has tenido acceso a estos términos y que aceptas sus condiciones.
+      La aceptación se realizará mediante los mecanismos habilitados en
+      la plataforma.
+    </p>
+
+    <p>
+      Si utilizas el Servicio en representación de una empresa, declaras
+      contar con las facultades necesarias para hacerlo.
+    </p>
+
+    <p>
+      Si no estás de acuerdo con estos términos, debes abstenerte de utilizar
+      el Servicio.
+    </p>
+
+    <p>
+      Cuando resulte aplicable la normativa peruana de protección al consumidor,
+      estos términos no limitan ni sustituyen los derechos reconocidos por
+      dicha normativa.
     </p>
   </section>
 
   <section id="servicio">
-    <h2>2. Qué es FazSeller</h2>
+    <h2>2. Descripción del servicio</h2>
+
     <p>
-      {company.brand} es un conjunto de herramientas para vendedores de e-commerce que ayuda a
-      organizar productos, catálogos, etiquetas y SKU, y a llevar el control de compras y ventas.
-      Algunas funciones pueden estar disponibles solo en ciertos planes.
+      {company.brand} es una plataforma de software como servicio (SaaS)
+      orientada a vendedores y empresas que realizan actividades de
+      comercio electrónico.
     </p>
+
     <p>
-      {company.brand} es una herramienta de apoyo a la gestión. No es una plataforma de venta ni
-      un servicio contable, tributario o legal, y no reemplaza el asesoramiento profesional.
+      Su finalidad es facilitar la gestión y automatización de operaciones
+      comerciales mediante herramientas que pueden incluir:
+    </p>
+
+    <ul>
+      <li>Administración y organización de catálogos de productos.</li>
+      <li>Creación, organización y gestión de SKU y variantes.</li>
+      <li>Control y centralización de inventarios.</li>
+      <li>Administración y actualización de precios.</li>
+      <li>Sincronización de información entre canales de venta.</li>
+      <li>Integración con marketplaces y plataformas de comercio electrónico.</li>
+      <li>Automatización de tareas y procesos comerciales.</li>
+      <li>Reportes, estadísticas y herramientas de análisis.</li>
+      <li>Funciones de inteligencia artificial, cuando estén disponibles.</li>
+    </ul>
+
+    <p>
+      Las funcionalidades disponibles dependerán del plan contratado,
+      las integraciones habilitadas y las características técnicas del Servicio.
+    </p>
+
+    <p>
+      {company.brand} es una herramienta tecnológica de apoyo a la gestión
+      comercial. No es un marketplace, no participa directamente en las
+      compraventas entre el usuario y sus compradores y no sustituye
+      sistemas contables, tributarios, legales o de facturación electrónica,
+      salvo que alguna funcionalidad específica indique expresamente lo contrario.
     </p>
   </section>
 
   <section id="cuenta">
-    <h2>3. Tu cuenta</h2>
+    <h2>3. Registro y seguridad de la cuenta</h2>
+
+    <p>
+      Para utilizar determinadas funcionalidades debes crear una cuenta
+      y proporcionar información verdadera, completa y actualizada.
+    </p>
+
     <ul>
-      <li>Debes ser mayor de 18 años y tener capacidad legal para contratar.</li>
-      <li>Debes brindar información verdadera, completa y actualizada al registrarte.</li>
+      <li>Debes tener al menos 18 años y capacidad legal para contratar.</li>
       <li>
-        Eres responsable de mantener la confidencialidad de tu contraseña y de toda la actividad
-        que ocurra en tu cuenta.
+        Debes mantener actualizados tus datos de identificación y contacto.
       </li>
       <li>
-        Avísanos de inmediato a <a href={`mailto:${company.email}`}>{company.email}</a> si crees
-        que alguien accedió a tu cuenta sin autorización.
+        Eres responsable de proteger tus credenciales de acceso y de
+        administrar adecuadamente los permisos de los usuarios de tu empresa.
+      </li>
+      <li>
+        No debes compartir cuentas individuales de manera que comprometa
+        la seguridad o trazabilidad de las operaciones.
+      </li>
+      <li>
+        Debes notificarnos oportunamente sobre accesos no autorizados,
+        incidentes de seguridad o actividades sospechosas.
       </li>
     </ul>
+
+    <p>
+      {company.brand} podrá adoptar medidas razonables de autenticación,
+      verificación y protección de cuentas para prevenir accesos no autorizados.
+    </p>
+
+    <p>
+      Puedes comunicar incidentes de seguridad a
+      <a href={`mailto:${company.email}`}>{company.email}</a>.
+    </p>
   </section>
 
   <section id="planes">
     <h2>4. Planes, pagos y cancelación</h2>
+
+    <h3>4.1. Planes y funcionalidades</h3>
+
     <p>
-      Puedes empezar con un plan gratuito, sujeto a los límites indicados en la sección de planes
-      del sitio. Los planes de pago se cobran por adelantado según el período elegido (mensual o
-      anual) e incluyen los impuestos que correspondan.
+      {company.brand} puede ofrecer planes gratuitos y de pago con diferentes
+      límites de productos, usuarios, integraciones, operaciones y funcionalidades.
+      Las características y precios aplicables se mostrarán en el sitio web
+      o durante el proceso de contratación.
     </p>
-    <ul>
-      <li>
-        <strong>Renovación:</strong> los planes de pago se renuevan automáticamente al final de
-        cada período, salvo que los canceles antes.
-      </li>
-      <li>
-        <strong>Cancelación:</strong> puedes cancelar cuando quieras desde tu cuenta. Mantendrás
-        el acceso hasta el final del período ya pagado.
-      </li>
-      <li>
-        <strong>Reembolsos:</strong> salvo que la ley indique lo contrario, los pagos realizados
-        no son reembolsables por períodos ya iniciados.
-      </li>
-      <li>
-        <strong>Cambios de precio:</strong> podemos modificar los precios y te avisaremos con
-        anticipación razonable. El nuevo precio aplica desde la siguiente renovación.
-      </li>
-    </ul>
+
+    <h3>4.2. Precios e impuestos</h3>
+
+    <p>
+      Los precios se mostrarán en la moneda correspondiente e indicarán
+      claramente si incluyen los impuestos aplicables, como el IGV.
+      El importe total que corresponda será informado antes de confirmar
+      la contratación.
+    </p>
+
+    <p>
+      Cuando corresponda, emitiremos los comprobantes de pago conforme
+      a la normativa tributaria peruana.
+    </p>
+
+    <h3>4.3. Suscripciones y renovaciones</h3>
+
+    <p>
+      Los planes de pago podrán contratarse mediante períodos mensuales
+      o anuales, según las opciones disponibles.
+    </p>
+
+    <p>
+      Si un plan contempla renovación automática, esta condición,
+      su periodicidad, el precio aplicable y el procedimiento de cancelación
+      deberán mostrarse antes de contratarse y requerirán una aceptación
+      expresa del usuario.
+    </p>
+
+    <p>
+      No se efectuarán cargos por renovaciones que no hayan sido informadas
+      y aceptadas conforme a las condiciones de contratación aplicables.
+    </p>
+
+    <h3>4.4. Cancelación</h3>
+
+    <p>
+      Puedes cancelar tu suscripción desde los mecanismos habilitados
+      en tu cuenta o solicitándolo a través de nuestros canales de atención.
+      El procedimiento de cancelación no debe imponer obstáculos
+      desproporcionados.
+    </p>
+
+    <p>
+      Si cancelas una suscripción pagada, el acceso a las funcionalidades
+      contratadas se mantendrá hasta el final del período abonado,
+      salvo que solicites el cierre inmediato o exista una causa legal
+      o de seguridad que justifique otra medida.
+    </p>
+
+    <h3>4.5. Reembolsos</h3>
+
+    <p>
+      Las solicitudes de reembolso serán evaluadas según las condiciones
+      de contratación, el servicio efectivamente prestado y la legislación
+      aplicable.
+    </p>
+
+    <p>
+      No se establece una exclusión absoluta del derecho a solicitar
+      devoluciones. Se respetarán los derechos que correspondan al usuario
+      conforme a las normas de protección al consumidor y demás disposiciones
+      aplicables.
+    </p>
+
+    <h3>4.6. Cambios de precios</h3>
+
+    <p>
+      Podemos actualizar los precios de nuestros planes. Los cambios
+      serán comunicados con anticipación razonable y no se aplicarán
+      retroactivamente a períodos que ya hayan sido pagados.
+    </p>
+
+    <p>
+      Si no estás de acuerdo con el nuevo precio, podrás cancelar tu
+      suscripción antes de que entre en vigor la nueva tarifa.
+    </p>
   </section>
 
   <section id="uso">
     <h2>5. Uso aceptable</h2>
-    <p>Te comprometes a usar el Servicio de forma lícita y a no:</p>
+
+    <p>
+      Te comprometes a utilizar {company.brand} de manera lícita,
+      responsable y conforme a estos términos.
+    </p>
+
+    <p>No está permitido:</p>
+
     <ul>
-      <li>Usarlo para vender o promover productos ilegales, falsificados o prohibidos.</li>
-      <li>Intentar acceder sin autorización a sistemas, cuentas o datos de otras personas.</li>
-      <li>Interferir con el funcionamiento del Servicio, o sobrecargarlo con acciones automatizadas abusivas.</li>
-      <li>Copiar, revender o sublicenciar el Servicio sin nuestro permiso por escrito.</li>
-      <li>Subir contenido que infrinja derechos de terceros o la ley aplicable.</li>
+      <li>
+        Utilizar el Servicio para actividades ilícitas o comercializar
+        productos cuya venta esté prohibida.
+      </li>
+      <li>
+        Intentar acceder a cuentas, sistemas o información de otros usuarios
+        sin autorización.
+      </li>
+      <li>
+        Interferir deliberadamente con la disponibilidad, seguridad
+        o funcionamiento de la plataforma.
+      </li>
+      <li>
+        Introducir código malicioso, ejecutar ataques o realizar pruebas
+        de seguridad sin autorización.
+      </li>
+      <li>
+        Utilizar mecanismos automatizados abusivos que afecten la estabilidad
+        del Servicio.
+      </li>
+      <li>
+        Copiar, revender, sublicenciar o distribuir el software sin
+        autorización escrita.
+      </li>
+      <li>
+        Cargar información o contenido que infrinja derechos de terceros
+        o disposiciones legales.
+      </li>
     </ul>
+
+    <p>
+      El incumplimiento podrá dar lugar a medidas proporcionales, de acuerdo
+      con la gravedad del hecho y las circunstancias, respetando los derechos
+      que correspondan al usuario.
+    </p>
+  </section>
+
+  <section id="integraciones">
+    <h2>6. Integraciones y servicios de terceros</h2>
+
+    <p>
+      {company.brand} puede conectarse con marketplaces, plataformas
+      de comercio electrónico, operadores logísticos, proveedores tecnológicos
+      y otros servicios externos.
+    </p>
+
+    <p>
+      Para utilizar estas integraciones, el usuario puede necesitar
+      autorizar el acceso a sus cuentas mediante mecanismos como API,
+      OAuth u otros procedimientos de autenticación.
+    </p>
+
+    <ul>
+      <li>
+        El usuario declara contar con autorización para conectar las cuentas
+        y recursos externos que incorpora a {company.brand}.
+      </li>
+      <li>
+        El usuario debe cumplir los términos, políticas y condiciones
+        de los servicios externos que conecte.
+      </li>
+      <li>
+        Las funcionalidades de integración dependen de las API,
+        permisos, disponibilidad y condiciones técnicas de cada proveedor.
+      </li>
+      <li>
+        Los terceros pueden modificar sus API, restricciones o políticas,
+        lo que podría afectar determinadas funcionalidades.
+      </li>
+    </ul>
+
+    <p>
+      {company.brand} no controla los sistemas externos ni puede garantizar
+      su disponibilidad, continuidad o funcionamiento.
+    </p>
+
+    <p>
+      Cuando una integración se interrumpa o presente errores, realizaremos
+      esfuerzos razonables para identificar y comunicar el problema
+      y, cuando esté dentro de nuestro control, restablecer su funcionamiento.
+    </p>
+
+    <p>
+      El usuario sigue siendo responsable de verificar las operaciones
+      comerciales realizadas en sus canales de venta y de cumplir las
+      obligaciones que haya asumido frente a dichos proveedores.
+    </p>
   </section>
 
   <section id="contenido">
-    <h2>6. Tu contenido y tus datos</h2>
+    <h2>7. Contenido y datos del cliente</h2>
+
     <p>
-      Los productos, catálogos, imágenes, precios y demás información que cargues
-      ("Tu contenido") siguen siendo tuyos. Nos otorgas una licencia limitada, no exclusiva y
-      revocable para almacenarlo y procesarlo únicamente con el fin de prestarte el Servicio.
+      Los productos, catálogos, imágenes, descripciones, precios, inventarios
+      y demás información que cargues o gestiones mediante {company.brand}
+      (en adelante, "Contenido del cliente") permanecen bajo tu titularidad
+      o la de sus respectivos titulares.
     </p>
+
     <p>
-      Eres responsable de la legalidad de Tu contenido y de contar con los derechos necesarios
-      para usarlo. El tratamiento de datos personales se rige por nuestra
-      <a href="/privacidad">Política de privacidad</a>.
+      Nos otorgas una autorización limitada, no exclusiva y no transferible
+      para alojar, almacenar, consultar, organizar, transmitir y procesar
+      dicho contenido únicamente en la medida necesaria para proporcionar,
+      mantener y mejorar técnicamente el Servicio, conforme a estos términos
+      y a nuestra Política de privacidad.
+    </p>
+
+    <p>
+      Esta autorización no implica que adquiramos la propiedad de tus
+      productos, catálogos, información comercial o datos empresariales.
+    </p>
+
+    <p>
+      Eres responsable de contar con los derechos, permisos y autorizaciones
+      necesarios para cargar y utilizar el contenido que incorporas
+      a la plataforma.
+    </p>
+
+    <p>
+      También eres responsable de revisar la exactitud de la información
+      comercial que proporcionas y de verificar los cambios que se
+      transmiten a tus canales de venta.
+    </p>
+
+    <p>
+      No utilizaremos tu información comercial para fines ajenos a la
+      prestación del Servicio, salvo que exista una base legal válida
+      o una autorización aplicable.
+    </p>
+  </section>
+
+  <section id="privacidad">
+    <h2>8. Protección de datos personales</h2>
+
+    <p>
+      El tratamiento de datos personales realizado por {company.brand}
+      se rige por la Ley N.º 29733, Ley de Protección de Datos Personales,
+      su Reglamento aprobado mediante Decreto Supremo N.º 016-2024-JUS
+      y demás normas aplicables.
+    </p>
+
+    <p>
+      Nuestra <a href="/privacidad">Política de privacidad</a> explica
+      qué datos recopilamos, con qué finalidades los utilizamos,
+      durante cuánto tiempo los conservamos y cómo pueden ejercerse
+      los derechos reconocidos por la legislación.
+    </p>
+
+    <h3>8.1. Datos de los usuarios de FazSeller</h3>
+
+    <p>
+      Para administrar las cuentas, prestar el Servicio, procesar pagos,
+      brindar soporte y proteger la plataforma, podemos tratar datos
+      personales de los usuarios registrados conforme a nuestra Política
+      de privacidad y las bases legales correspondientes.
+    </p>
+
+    <h3>8.2. Datos de los clientes de nuestros usuarios</h3>
+
+    <p>
+      Cuando el usuario incorpora información personal de sus propios
+      compradores, trabajadores o contactos comerciales a la plataforma,
+      generalmente actúa como responsable del tratamiento de dichos datos,
+      mientras que {company.brand} puede actuar como encargado del
+      tratamiento, según las finalidades y condiciones del servicio.
+    </p>
+
+    <p>
+      En esos casos, trataremos los datos siguiendo las instrucciones
+      documentadas del responsable, dentro de los límites del servicio
+      contratado y de la normativa aplicable.
+    </p>
+
+    <p>
+      El usuario debe contar con una base legal válida para recopilar,
+      incorporar y utilizar los datos personales que administra en
+      {company.brand}, así como proporcionar la información y obtener
+      los consentimientos que correspondan.
+    </p>
+
+    <h3>8.3. Proveedores tecnológicos y transferencias</h3>
+
+    <p>
+      Podemos utilizar proveedores de infraestructura, alojamiento,
+      almacenamiento, procesamiento y otros servicios tecnológicos
+      para operar la plataforma.
+    </p>
+
+    <p>
+      Cuando estos proveedores intervengan en el tratamiento de datos
+      personales, adoptaremos las medidas contractuales y de seguridad
+      correspondientes. Si existe una transferencia internacional
+      de datos personales, se aplicarán las garantías y obligaciones
+      previstas en la legislación peruana.
+    </p>
+
+    <h3>8.4. Seguridad y derechos</h3>
+
+    <p>
+      Implementaremos medidas técnicas y organizativas razonables para
+      proteger los datos personales contra accesos no autorizados,
+      pérdida, alteración o divulgación indebida.
+    </p>
+
+    <p>
+      Los titulares podrán ejercer los derechos de información,
+      acceso, actualización, rectificación, cancelación y oposición,
+      conforme a los procedimientos indicados en nuestra Política
+      de privacidad.
+    </p>
+  </section>
+
+  <section id="ia">
+    <h2>9. Funciones de inteligencia artificial</h2>
+
+    <p>
+      {company.brand} puede incorporar funcionalidades basadas en
+      inteligencia artificial para ayudar a los usuarios a analizar
+      información, generar contenido, identificar incidencias,
+      formular recomendaciones y automatizar determinadas tareas.
+    </p>
+
+    <h3>9.1. Naturaleza de los resultados</h3>
+
+    <p>
+      Las respuestas, recomendaciones, predicciones y contenidos
+      generados mediante inteligencia artificial tienen carácter
+      orientativo y pueden contener errores, imprecisiones o información
+      incompleta.
+    </p>
+
+    <p>
+      Por ello, el usuario debe revisar y validar los resultados antes
+      de utilizarlos en decisiones comerciales, publicaciones,
+      modificaciones de precios, movimientos de inventario u otras
+      operaciones relevantes.
+    </p>
+
+    <h3>9.2. Procesamiento de información</h3>
+
+    <p>
+      Para proporcionar estas funcionalidades, determinada información
+      ingresada por el usuario o necesaria para atender su solicitud
+      puede ser procesada mediante proveedores externos de inteligencia
+      artificial.
+    </p>
+
+    <p>
+      Las categorías de información involucradas, los proveedores,
+      las finalidades del tratamiento y las condiciones de conservación
+      se explicarán en nuestra Política de privacidad y, cuando corresponda,
+      en la información específica de cada funcionalidad.
+    </p>
+
+    <p>
+      No debes introducir datos personales sensibles, credenciales,
+      contraseñas ni información confidencial innecesaria en las
+      solicitudes dirigidas a las funciones de IA.
+    </p>
+
+    <h3>9.3. Supervisión y autorización</h3>
+
+    <p>
+      Las recomendaciones generadas por IA no sustituyen el criterio
+      del usuario ni constituyen una garantía de resultados comerciales.
+    </p>
+
+    <p>
+      Las operaciones que puedan afectar precios, inventarios,
+      publicaciones u otros datos comerciales deberán ejecutarse
+      conforme a los permisos, controles y mecanismos de autorización
+      habilitados en la plataforma.
+    </p>
+
+    <p>
+      Cuando corresponda, las funcionalidades de IA estarán sujetas
+      a supervisión humana y a las medidas de transparencia y gestión
+      de riesgos previstas en la normativa aplicable, incluida la
+      Ley N.º 31814 y su Reglamento.
     </p>
   </section>
 
   <section id="propiedad">
-    <h2>7. Propiedad intelectual</h2>
+    <h2>10. Propiedad intelectual</h2>
+
     <p>
-      El Servicio, incluyendo su software, diseño, marcas, logotipos y documentación, es de
-      propiedad de {company.brand} o de sus licenciantes y está protegido por las leyes de
-      propiedad intelectual. Estos términos no te transfieren ningún derecho sobre ellos, salvo
-      el derecho limitado de uso del Servicio mientras tu cuenta esté activa.
+      El software, código fuente, arquitectura, diseño, interfaces,
+      marcas, logotipos, documentación y demás elementos de
+      {company.brand} pertenecen a su titular o a sus respectivos
+      licenciantes y están protegidos por las normas de propiedad
+      intelectual aplicables.
+    </p>
+
+    <p>
+      Estos términos no transfieren al usuario la propiedad ni los
+      derechos de explotación del software.
+    </p>
+
+    <p>
+      Mientras la cuenta se encuentre habilitada y se cumplan las
+      condiciones de contratación, concedemos al usuario una licencia
+      limitada, no exclusiva, no transferible y revocable en los
+      supuestos previstos en estos términos, para acceder y utilizar
+      el Servicio conforme a su finalidad.
+    </p>
+
+    <p>
+      El usuario conserva los derechos que le correspondan sobre
+      el contenido que incorpora a la plataforma.
     </p>
   </section>
 
   <section id="proximamente">
-    <h2>8. Funciones en desarrollo</h2>
+    <h2>11. Funciones en desarrollo</h2>
+
     <p>
-      Algunas funciones se anuncian como "Próximamente" o "Pronto". Son planes de trabajo, no
-      compromisos de entrega: pueden cambiar, retrasarse o no llegar a lanzarse, y no
-      constituyen una promesa para contratar el Servicio.
+      Algunas funcionalidades pueden anunciarse como "Próximamente",
+      "Beta", "En desarrollo" o expresiones similares.
+    </p>
+
+    <p>
+      Estas funcionalidades pueden encontrarse en pruebas, sufrir
+      modificaciones, presentar limitaciones o no llegar a incorporarse
+      a la versión definitiva.
+    </p>
+
+    <p>
+      Cuando una funcionalidad se encuentre en fase beta o de prueba,
+      informaremos sus condiciones y limitaciones relevantes antes
+      de habilitar su utilización.
+    </p>
+
+    <p>
+      Las funciones anunciadas como futuras no constituyen por sí solas
+      una garantía de disponibilidad ni una obligación de entrega
+      en una fecha determinada.
     </p>
   </section>
 
   <section id="disponibilidad">
-    <h2>9. Disponibilidad y soporte</h2>
+    <h2>12. Disponibilidad y soporte</h2>
+
     <p>
-      Hacemos un esfuerzo razonable por mantener el Servicio disponible, pero no garantizamos que
-      funcione sin interrupciones o errores. Podemos realizar mantenimientos y actualizaciones, y
-      procuraremos avisarte cuando sean relevantes. El soporte se brinda por los canales
-      indicados en el sitio, según tu plan.
+      Procuramos mantener {company.brand} disponible y funcionando
+      correctamente mediante tareas de mantenimiento, supervisión
+      y actualización tecnológica.
+    </p>
+
+    <p>
+      Sin embargo, pueden producirse interrupciones por mantenimiento,
+      incidencias técnicas, fallos de infraestructura, problemas de
+      conectividad, ataques informáticos o circunstancias ajenas
+      a nuestro control.
+    </p>
+
+    <p>
+      Cuando sea razonablemente posible, informaremos sobre
+      mantenimientos programados o interrupciones relevantes.
+    </p>
+
+    <p>
+      El soporte técnico se proporcionará a través de los canales
+      publicados en nuestro sitio web y según las condiciones
+      del plan contratado.
+    </p>
+
+    <p>
+      Los compromisos específicos de disponibilidad o tiempos de
+      respuesta solo serán aplicables cuando se encuentren expresamente
+      establecidos en un acuerdo de nivel de servicio (SLA) o en las
+      condiciones particulares de un plan.
     </p>
   </section>
 
   <section id="responsabilidad">
-    <h2>10. Limitación de responsabilidad</h2>
+    <h2>13. Responsabilidades y limitaciones</h2>
+
+    <h3>13.1. Responsabilidades de FazSeller</h3>
+
     <p>
-      El Servicio se ofrece "tal cual" y "según disponibilidad". En la máxima medida permitida
-      por la ley, {company.brand} no será responsable por daños indirectos, lucro cesante, pérdida
-      de ventas o de datos derivados del uso o de la imposibilidad de uso del Servicio.
+      Nos comprometemos a prestar el Servicio de acuerdo con las
+      características informadas, las condiciones contratadas y
+      la legislación aplicable.
     </p>
+
     <p>
-      Nuestra responsabilidad total frente a ti no superará el monto que hayas pagado por el
-      Servicio en los 12 meses anteriores al hecho que originó el reclamo. Nada de lo anterior
-      limita responsabilidades que la ley no permita limitar.
+      Adoptaremos medidas razonables para proteger la información,
+      atender incidencias y mantener la continuidad operativa
+      de la plataforma.
     </p>
+
+    <h3>13.2. Responsabilidades del usuario</h3>
+
     <p>
-      Eres responsable de revisar la información que gestionas en {company.brand} (precios,
-      stock, cifras de compras y ventas) antes de tomar decisiones comerciales o tributarias.
+      El usuario es responsable de:
+    </p>
+
+    <ul>
+      <li>La información y el contenido que incorpora al Servicio.</li>
+      <li>La legalidad de sus actividades comerciales.</li>
+      <li>Las autorizaciones para conectar sus canales de venta.</li>
+      <li>La administración de sus usuarios y permisos.</li>
+      <li>La revisión de precios, inventarios y publicaciones.</li>
+      <li>El cumplimiento de sus obligaciones tributarias y comerciales.</li>
+      <li>La verificación de operaciones automatizadas relevantes.</li>
+    </ul>
+
+    <h3>13.3. Alcance de la responsabilidad</h3>
+
+    <p>
+      No garantizamos resultados comerciales específicos, incrementos
+      de ventas, niveles determinados de rentabilidad ni la ausencia
+      absoluta de errores o interrupciones.
+    </p>
+
+    <p>
+      Cuando se produzcan daños derivados del funcionamiento del
+      Servicio, la responsabilidad de cada parte se determinará
+      conforme a las circunstancias, las obligaciones asumidas y
+      las disposiciones legales aplicables.
+    </p>
+
+    <p>
+      Ninguna disposición de estos términos pretende excluir o limitar
+      responsabilidades por dolo, culpa inexcusable, incumplimientos
+      u otros supuestos cuya limitación o exclusión esté prohibida
+      por la legislación peruana.
+    </p>
+
+    <p>
+      Tampoco se restringen los derechos irrenunciables que correspondan
+      a los consumidores conforme a la normativa aplicable.
     </p>
   </section>
 
   <section id="terminacion">
-    <h2>11. Suspensión y terminación</h2>
+    <h2>14. Suspensión y terminación</h2>
+
+    <h3>14.1. Terminación por el usuario</h3>
+
     <p>
-      Puedes dejar de usar el Servicio y cerrar tu cuenta cuando quieras. Podemos suspender o
-      cerrar tu cuenta si incumples estos términos, si hay riesgo de seguridad o fraude, o si lo
-      exige la ley, avisándote cuando sea posible. Tras el cierre, podrás solicitar la
-      exportación de tus datos dentro de un plazo razonable antes de que sean eliminados.
+      Puedes dejar de utilizar el Servicio, cancelar tu suscripción
+      y solicitar el cierre de tu cuenta mediante los mecanismos
+      habilitados o a través de nuestros canales de atención.
+    </p>
+
+    <h3>14.2. Suspensión por parte de FazSeller</h3>
+
+    <p>
+      Podemos restringir temporalmente determinadas funcionalidades
+      o suspender una cuenta cuando existan motivos razonables,
+      como riesgos de seguridad, fraude, uso ilícito, incumplimientos
+      relevantes o requerimientos de autoridad competente.
+    </p>
+
+    <p>
+      Cuando sea posible, comunicaremos los motivos de la medida
+      y las acciones necesarias para regularizar la situación.
+      Las medidas deberán ser proporcionales a las circunstancias
+      y respetar las obligaciones legales aplicables.
+    </p>
+
+    <h3>14.3. Exportación y eliminación de datos</h3>
+
+    <p>
+      Al finalizar la relación contractual, podrás solicitar la
+      exportación de la información que hayas incorporado a
+      {company.brand}, conforme a las funcionalidades y procedimientos
+      disponibles.
+    </p>
+
+    <p>
+      La conservación y posterior eliminación de los datos se realizará
+      conforme a nuestra Política de privacidad, las obligaciones
+      legales de conservación y los acuerdos de tratamiento de datos
+      que resulten aplicables.
+    </p>
+
+    <p>
+      La eliminación de información podrá estar sujeta a plazos
+      técnicos razonables y a las excepciones legales correspondientes.
     </p>
   </section>
 
   <section id="cambios">
-    <h2>12. Cambios en estos términos</h2>
+    <h2>15. Modificaciones de los términos</h2>
+
     <p>
-      Podemos actualizar estos términos. Publicaremos la versión vigente con su fecha y, si el
-      cambio es importante, te lo notificaremos por correo o dentro del Servicio. Si sigues
-      usando {company.brand} después de la actualización, entendemos que aceptas los nuevos
-      términos.
+      Podemos modificar estos términos para reflejar cambios legales,
+      tecnológicos, operativos o comerciales.
+    </p>
+
+    <p>
+      Publicaremos la versión vigente en nuestro sitio web indicando
+      la fecha de actualización.
+    </p>
+
+    <p>
+      Cuando los cambios sean relevantes, comunicaremos su contenido
+      y fecha de entrada en vigor mediante correo electrónico
+      o notificación dentro de la plataforma, con una anticipación
+      razonable cuando corresponda.
+    </p>
+
+    <p>
+      Si una modificación requiere una nueva aceptación conforme
+      a la legislación o a la naturaleza del cambio, solicitaremos
+      dicha aceptación antes de aplicarla.
+    </p>
+
+    <p>
+      Si no estás de acuerdo con una modificación, podrás dejar
+      de utilizar el Servicio y cancelar tu suscripción, sin perjuicio
+      de las obligaciones pendientes y de los derechos que te
+      correspondan.
     </p>
   </section>
 
   <section id="ley">
-    <h2>13. Ley aplicable y reclamos</h2>
+    <h2>16. Legislación aplicable y reclamaciones</h2>
+
     <p>
-      Estos términos se rigen por las leyes de la República del {company.country}. Para cualquier
-      controversia, las partes se someten a los jueces y tribunales de {company.jurisdiction},
-      sin perjuicio de los derechos que la ley otorgue a los consumidores.
+      Estos términos se rigen por las leyes de la República del Perú.
     </p>
+
     <p>
-      Puedes presentar un reclamo o queja en nuestro
+      Las controversias que puedan surgir se resolverán ante las
+      autoridades competentes conforme a la legislación aplicable,
+      respetando los derechos de los consumidores y las normas
+      sobre competencia territorial que correspondan.
+    </p>
+
+    <h3>16.1. Atención de consultas y reclamos</h3>
+
+    <p>
+      Puedes comunicar consultas, incidencias o disconformidades
+      mediante los canales de atención indicados en nuestro sitio web
+      o escribiendo a
+      <a href={`mailto:${company.email}`}>{company.email}</a>.
+    </p>
+
+    <p>
+      Cuando corresponda la aplicación de la normativa de protección
+      al consumidor, podrás presentar una queja o reclamo mediante
+      nuestro
       <a href={company.complaintsBookUrl}>Libro de Reclamaciones virtual</a>.
+    </p>
+
+    <p>
+      Los reclamos y quejas presentados en el Libro de Reclamaciones
+      serán atendidos dentro del plazo máximo legal de quince (15)
+      días hábiles improrrogables, cuando resulte aplicable.
+    </p>
+
+    <p>
+      La presentación de un reclamo no limita tu derecho a acudir
+      a INDECOPI o a las demás autoridades competentes.
     </p>
   </section>
 
   <section id="contacto">
-    <h2>14. Contacto</h2>
+    <h2>17. Contacto</h2>
+
     <p>
-      Para consultas sobre estos términos, escríbenos a
-      <a href={`mailto:${company.email}`}>{company.email}</a>.
+      Para consultas relacionadas con estos términos, el funcionamiento
+      de la plataforma o nuestras condiciones de servicio, puedes
+      comunicarte con nosotros:
     </p>
+
+    <ul>
+      <li><strong>Empresa:</strong> {company.legalName}</li>
+      <li><strong>RUC:</strong> {company.ruc}</li>
+      <li><strong>Domicilio:</strong> {company.address}</li>
+      <li>
+        <strong>Correo electrónico:</strong>
+        <a href={`mailto:${company.email}`}>{company.email}</a>
+      </li>
+      <li>
+        <strong>Sitio web:</strong>
+        <a href="https://fazseller.com/">https://fazseller.com/</a>
+      </li>
+    </ul>
   </section>
 </LegalLayout>

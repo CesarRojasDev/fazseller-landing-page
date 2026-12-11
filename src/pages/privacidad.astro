@@ -1,191 +1,645 @@
+
 ---
-// Ubicación sugerida: src/pages/privacidad.astro
 import LegalLayout from '../layouts/LegalLayout.astro';
 import { company } from '../data/legal';
 
+const privacyEmail = company.privacyEmail ?? company.email;
+
 const sections = [
-  { id: 'responsable', title: 'Quién es el responsable' },
-  { id: 'datos', title: 'Qué datos recopilamos' },
-  { id: 'finalidades', title: 'Para qué los usamos' },
-  { id: 'base', title: 'Base de legitimación' },
-  { id: 'compartir', title: 'Con quién los compartimos' },
+  { id: 'responsable', title: 'Responsable del tratamiento' },
+  { id: 'alcance', title: 'Alcance de esta política' },
+  { id: 'datos', title: 'Datos personales que tratamos' },
+  { id: 'finalidades', title: 'Finalidades del tratamiento' },
+  { id: 'base', title: 'Consentimiento y bases legales' },
+  { id: 'datos-terceros', title: 'Datos de compradores y terceros' },
+  { id: 'inteligencia-artificial', title: 'Funciones de inteligencia artificial' },
+  { id: 'compartir', title: 'Proveedores y comunicación de datos' },
   { id: 'transferencias', title: 'Transferencias internacionales' },
-  { id: 'conservacion', title: 'Cuánto tiempo los conservamos' },
-  { id: 'seguridad', title: 'Seguridad' },
-  { id: 'derechos', title: 'Tus derechos' },
-  { id: 'cookies', title: 'Cookies' },
+  { id: 'conservacion', title: 'Conservación de los datos' },
+  { id: 'seguridad', title: 'Seguridad de la información' },
+  { id: 'derechos', title: 'Derechos de los titulares' },
+  { id: 'cookies', title: 'Cookies y tecnologías similares' },
   { id: 'menores', title: 'Menores de edad' },
   { id: 'cambios', title: 'Cambios en esta política' },
-  { id: 'contacto', title: 'Contacto' },
+  { id: 'contacto', title: 'Contacto y reclamaciones' },
 ];
 ---
 
 <LegalLayout
   title="Política de privacidad"
-  description={`Cómo ${company.brand} recopila, usa y protege tus datos personales.`}
+  description={`Conoce cómo ${company.brand} recopila, utiliza, conserva y protege tus datos personales.`}
   sections={sections}
 >
   <p class="callout">
-    Tu información es tuya. Aquí te explicamos qué datos tratamos, para qué, y cómo puedes
-    ejercer tus derechos, conforme a la Ley N.° 29733, Ley de Protección de Datos Personales del
-    Perú, y su reglamento.
+    En {company.brand} respetamos tu privacidad y nos comprometemos a proteger tus datos
+    personales. En esta política explicamos qué información tratamos, con qué finalidades,
+    quiénes pueden acceder a ella y cómo puedes ejercer tus derechos, conforme a la Ley
+    N.° 29733, Ley de Protección de Datos Personales, y su reglamento vigente.
+  </p>
+
+  <p>
+    <strong>Última actualización:</strong> 11 de diciembre de 2026.
   </p>
 
   <section id="responsable">
-    <h2>1. Quién es el responsable</h2>
+    <h2>1. Responsable del tratamiento</h2>
+
     <p>
-      El titular del banco de datos y responsable del tratamiento es {company.legalName}, con RUC
-      {company.ruc} y domicilio en {company.address}. Puedes contactarnos en
-      <a href={`mailto:${company.privacyEmail}`}>{company.privacyEmail}</a>.
+      El responsable del tratamiento de los datos personales recopilados directamente a través
+      de nuestro sitio web y de la prestación de nuestros servicios es:
+    </p>
+
+    <ul>
+      <li><strong>Razón social:</strong> {company.legalName}</li>
+      <li><strong>Nombre comercial:</strong> {company.brand}</li>
+      <li><strong>RUC:</strong> {company.ruc}</li>
+      <li><strong>Domicilio:</strong> {company.address}</li>
+      <li>
+        <strong>Correo de privacidad:</strong>
+        <a href={`mailto:${privacyEmail}`}>{privacyEmail}</a>
+      </li>
+    </ul>
+
+    <p>
+      En esta política, las expresiones «FazSeller», «nosotros» o «nuestro» hacen referencia
+      a la entidad indicada anteriormente.
+    </p>
+  </section>
+
+  <section id="alcance">
+    <h2>2. Alcance de esta política</h2>
+
+    <p>
+      Esta política se aplica a los datos personales que tratamos cuando visitas nuestro sitio
+      web, creas una cuenta, utilizas la plataforma FazSeller, contratas alguno de nuestros
+      planes, contactas con nuestro equipo o interactúas con nuestras comunicaciones.
+    </p>
+
+    <p>
+      FazSeller es una plataforma SaaS orientada a la gestión de operaciones de comercio
+      electrónico, incluyendo la administración de productos, SKU, precios, inventario,
+      catálogos, integraciones y sincronización con canales de venta.
+    </p>
+
+    <p>
+      La información comercial que un usuario introduce en la plataforma puede incluir datos
+      personales de otras personas. En esos casos, el usuario o negocio que incorpora dicha
+      información determina las finalidades y los medios del tratamiento, mientras que FazSeller
+      puede actuar como encargado del tratamiento, según corresponda.
     </p>
   </section>
 
   <section id="datos">
-    <h2>2. Qué datos recopilamos</h2>
-    <h3>Datos que nos das</h3>
-    <ul>
-      <li><strong>Cuenta:</strong> nombre, correo electrónico y contraseña (almacenada de forma cifrada).</li>
-      <li>
-        <strong>Contenido de tu negocio:</strong> productos, SKU, precios, stock, catálogos,
-        etiquetas, y registros de compras y ventas que cargues.
-      </li>
-      <li><strong>Facturación:</strong> datos necesarios para procesar pagos y emitir comprobantes.</li>
-      <li><strong>Soporte:</strong> los mensajes que nos envías.</li>
-    </ul>
-    <h3>Datos que se generan al usar el Servicio</h3>
-    <ul>
-      <li>Datos técnicos: dirección IP, tipo de dispositivo y navegador, idioma y páginas visitadas.</li>
-      <li>Datos de uso: funciones utilizadas y registros de actividad para seguridad y mejora del producto.</li>
-    </ul>
+    <h2>3. Datos personales que tratamos</h2>
+
     <p>
-      No recopilamos datos sensibles ni los necesitamos para prestar el Servicio. Te pedimos no
-      cargarlos en la plataforma.
+      Los datos que podemos tratar dependen de cómo utilices FazSeller y de las funcionalidades
+      que tengas habilitadas.
+    </p>
+
+    <h3>3.1. Datos de registro y cuenta</h3>
+    <ul>
+      <li>Nombre y apellidos.</li>
+      <li>Dirección de correo electrónico.</li>
+      <li>Contraseña almacenada mediante mecanismos de protección criptográfica, cuando corresponda.</li>
+      <li>Información asociada a tu cuenta, preferencias y configuración.</li>
+      <li>Datos de identificación o contacto de tu negocio que decidas proporcionar.</li>
+    </ul>
+
+    <h3>3.2. Datos de facturación y pagos</h3>
+    <ul>
+      <li>Información necesaria para gestionar tu suscripción y plan contratado.</li>
+      <li>Datos fiscales y de facturación, como RUC, razón social y domicilio fiscal, cuando corresponda.</li>
+      <li>Información de transacciones y comprobantes de pago.</li>
+    </ul>
+
+    <p>
+      Los datos completos de tarjetas u otros instrumentos de pago serán tratados por el
+      proveedor de pagos correspondiente cuando utilicemos sus servicios. No afirmamos almacenar
+      directamente información financiera completa que no necesitamos para operar la plataforma.
+    </p>
+
+    <h3>3.3. Datos comerciales cargados en la plataforma</h3>
+    <ul>
+      <li>Productos, SKU, descripciones, categorías y atributos.</li>
+      <li>Precios, costos, inventario y disponibilidad.</li>
+      <li>Información de pedidos, ventas y operaciones.</li>
+      <li>Información vinculada a las integraciones y canales de venta autorizados.</li>
+      <li>Archivos, imágenes y otros contenidos que decidas cargar.</li>
+    </ul>
+
+    <h3>3.4. Datos técnicos y de uso</h3>
+    <ul>
+      <li>Dirección IP y registros de conexión.</li>
+      <li>Tipo de navegador, dispositivo, sistema operativo e idioma.</li>
+      <li>Fecha, hora y duración de las sesiones.</li>
+      <li>Funciones utilizadas, eventos y registros de actividad.</li>
+      <li>Información técnica necesaria para diagnosticar errores y proteger la plataforma.</li>
+    </ul>
+
+    <h3>3.5. Datos de soporte y comunicaciones</h3>
+    <p>
+      Podemos tratar el contenido de los mensajes, consultas, solicitudes, reportes de errores
+      y comunicaciones que nos envíes a través de nuestros canales de atención.
+    </p>
+
+    <h3>3.6. Datos de terceros</h3>
+    <p>
+      Si utilizas funcionalidades que incorporan información de compradores, clientes,
+      proveedores o colaboradores, podrían tratarse datos como nombres, correos electrónicos,
+      teléfonos, direcciones y datos relacionados con pedidos o transacciones.
+    </p>
+
+    <p>
+      No solicitamos datos personales sensibles para el funcionamiento ordinario de FazSeller.
+      Te recomendamos no cargar información sensible, credenciales, datos bancarios completos
+      ni información que no sea necesaria para utilizar el servicio.
     </p>
   </section>
 
   <section id="finalidades">
-    <h2>3. Para qué los usamos</h2>
+    <h2>4. Finalidades del tratamiento</h2>
+
+    <p>Tratamos los datos personales para las siguientes finalidades:</p>
+
     <ul>
-      <li>Crear y administrar tu cuenta, y prestarte el Servicio.</li>
-      <li>Procesar pagos, gestionar planes y emitir comprobantes.</li>
-      <li>Brindarte soporte y responder tus consultas.</li>
-      <li>Mantener la seguridad, prevenir fraudes y cumplir obligaciones legales.</li>
-      <li>Mejorar el producto mediante análisis de uso, de forma agregada cuando sea posible.</li>
+      <li>Crear, verificar y administrar cuentas de usuario.</li>
+      <li>Prestar las funcionalidades contratadas de FazSeller.</li>
+      <li>Gestionar productos, SKU, precios, inventario, catálogos y operaciones comerciales.</li>
+      <li>Conectar y sincronizar información con los canales de venta que autorices.</li>
+      <li>Administrar suscripciones, planes, pagos y comprobantes.</li>
+      <li>Atender consultas, solicitudes de soporte y reportes de incidencias.</li>
+      <li>Proteger las cuentas, prevenir accesos no autorizados y detectar actividades fraudulentas.</li>
+      <li>Realizar mantenimiento, diagnóstico y mejora del funcionamiento de la plataforma.</li>
+      <li>Cumplir obligaciones legales, tributarias y administrativas.</li>
+      <li>Gestionar comunicaciones operativas relacionadas con tu cuenta y el servicio.</li>
       <li>
-        Enviarte comunicaciones sobre el Servicio y, solo si lo autorizas, novedades y ofertas.
-        Puedes darte de baja en cualquier momento.
+        Enviar información comercial, promociones y novedades cuando contemos con la
+        autorización o base legal que corresponda.
       </li>
     </ul>
+
+    <p>
+      No utilizaremos tus datos personales para finalidades incompatibles con aquellas
+      informadas al momento de su recopilación, salvo que exista una base legal que lo permita.
+    </p>
   </section>
 
   <section id="base">
-    <h2>4. Base de legitimación</h2>
+    <h2>5. Consentimiento y bases legales</h2>
+
     <p>
-      Tratamos tus datos con tu <strong>consentimiento</strong>, para ejecutar la relación
-      contractual contigo (prestarte el Servicio), para cumplir obligaciones legales, y por
-      nuestro interés legítimo en la seguridad y mejora del Servicio, siempre respetando tus
-      derechos.
+      Tratamos datos personales de acuerdo con las condiciones establecidas por la Ley
+      N.° 29733 y su reglamento.
+    </p>
+
+    <p>Dependiendo de la finalidad, el tratamiento podrá sustentarse en:</p>
+
+    <ul>
+      <li>
+        <strong>Consentimiento:</strong> cuando la normativa lo exige, solicitaremos tu
+        consentimiento libre, previo, expreso, informado e inequívoco.
+      </li>
+      <li>
+        <strong>Relación contractual o precontractual:</strong> cuando el tratamiento sea
+        necesario para crear tu cuenta, gestionar una contratación o prestarte el servicio.
+      </li>
+      <li>
+        <strong>Obligación legal:</strong> cuando debamos conservar o comunicar información
+        por exigencia de una norma aplicable.
+      </li>
+      <li>
+        <strong>Otros supuestos permitidos por ley:</strong> cuando exista una excepción legal
+        aplicable que permita tratar los datos sin consentimiento.
+      </li>
+    </ul>
+
+    <p>
+      Cuando el tratamiento se base en tu consentimiento, podrás revocarlo en cualquier momento,
+      sin que ello afecte la legalidad del tratamiento realizado antes de su revocación.
+    </p>
+
+    <p>
+      La revocación del consentimiento para recibir comunicaciones comerciales no impide que
+      sigamos enviándote comunicaciones necesarias para administrar tu cuenta, seguridad,
+      facturación o prestación del servicio.
+    </p>
+  </section>
+
+  <section id="datos-terceros">
+    <h2>6. Datos de compradores y terceros</h2>
+
+    <p>
+      FazSeller permite gestionar información procedente de negocios y canales de venta
+      conectados por el usuario. Esa información puede contener datos personales de compradores,
+      clientes, proveedores u otras personas.
+    </p>
+
+    <p>
+      En estos casos, el usuario o negocio que decide cargar, importar, sincronizar o utilizar
+      esos datos es responsable de contar con las facultades, autorizaciones y bases legales
+      necesarias para hacerlo.
+    </p>
+
+    <p>
+      Cuando FazSeller trate esos datos por cuenta del usuario, actuará como encargado del
+      tratamiento y los utilizará conforme a las instrucciones autorizadas, las condiciones
+      del servicio y la normativa aplicable.
+    </p>
+
+    <p>
+      No utilizaremos los datos personales de los compradores de nuestros usuarios para
+      finalidades propias de marketing ni para otros propósitos ajenos a la prestación del
+      servicio, salvo que exista una autorización o base legal independiente que lo permita.
+    </p>
+
+    <p>
+      El usuario debe atender las solicitudes de privacidad de las personas cuyos datos
+      incorpora a FazSeller. Cuando corresponda, colaboraremos razonablemente para facilitar
+      el cumplimiento de esas solicitudes.
+    </p>
+  </section>
+
+  <section id="inteligencia-artificial">
+    <h2>7. Funciones de inteligencia artificial</h2>
+
+    <p>
+      FazSeller puede incorporar funcionalidades basadas en inteligencia artificial para
+      facilitar tareas, analizar información comercial, generar sugerencias y mejorar la
+      experiencia de uso.
+    </p>
+
+    <p>Según las funcionalidades disponibles, estas herramientas podrían utilizarse para:</p>
+
+    <ul>
+      <li>Generar o mejorar descripciones de productos.</li>
+      <li>Analizar información comercial y operativa.</li>
+      <li>Proponer recomendaciones relacionadas con precios, inventario o productos.</li>
+      <li>Interpretar consultas e instrucciones de los usuarios.</li>
+      <li>Facilitar determinadas tareas de gestión dentro de la plataforma.</li>
+    </ul>
+
+    <p>
+      Para ofrecer estas funcionalidades, determinados datos e instrucciones podrían ser
+      procesados por proveedores externos de inteligencia artificial. Cuando corresponda,
+      estos proveedores actuarán bajo las condiciones contractuales y garantías de protección
+      de datos aplicables.
+    </p>
+
+    <p>
+      No debes introducir en estas herramientas contraseñas, credenciales de acceso, información
+      bancaria completa ni datos personales sensibles que no sean necesarios.
+    </p>
+
+    <p>
+      Las respuestas generadas por inteligencia artificial pueden contener errores o
+      información incompleta. Debes revisar las recomendaciones antes de utilizarlas para
+      tomar decisiones comerciales.
+    </p>
+
+    <p>
+      Las acciones que puedan afectar productos, precios, inventario, pedidos u otras
+      operaciones deben estar sujetas a los permisos, validaciones y mecanismos de control
+      que FazSeller tenga implementados.
+    </p>
+
+    <p>
+      No afirmamos que los proveedores de inteligencia artificial utilicen o no utilicen
+      determinados datos para entrenar sus modelos de manera universal. Esa condición depende
+      de los servicios, configuraciones y acuerdos vigentes con cada proveedor.
     </p>
   </section>
 
   <section id="compartir">
-    <h2>5. Con quién los compartimos</h2>
-    <p>No vendemos tus datos personales. Solo los compartimos con:</p>
+    <h2>8. Proveedores y comunicación de datos</h2>
+
+    <p>
+      No vendemos tus datos personales. Podemos compartirlos o permitir su acceso únicamente
+      cuando sea necesario para las finalidades informadas y conforme a la normativa aplicable.
+    </p>
+
+    <p>Entre los posibles destinatarios se encuentran:</p>
+
     <ul>
       <li>
-        <strong>Proveedores que nos ayudan a operar</strong> (alojamiento, base de datos,
-        procesamiento de pagos, correo electrónico, analítica y soporte), que tratan los datos
-        solo siguiendo nuestras instrucciones.
+        <strong>Proveedores de infraestructura y alojamiento:</strong> servicios de servidores,
+        almacenamiento, bases de datos y copias de respaldo.
       </li>
-      <li><strong>Autoridades</strong>, cuando una norma o requerimiento legal válido lo exija.</li>
       <li>
-        <strong>Terceros en una reorganización empresarial</strong> (fusión o venta del negocio),
-        manteniendo el mismo nivel de protección.
+        <strong>Proveedores de pagos y facturación:</strong> para procesar transacciones,
+        administrar suscripciones y cumplir obligaciones de facturación.
+      </li>
+      <li>
+        <strong>Proveedores de comunicaciones:</strong> para enviar correos electrónicos,
+        notificaciones y mensajes relacionados con el servicio.
+      </li>
+      <li>
+        <strong>Proveedores de analítica, seguridad y soporte:</strong> para diagnosticar
+        problemas, proteger la plataforma y mejorar su funcionamiento.
+      </li>
+      <li>
+        <strong>Proveedores de inteligencia artificial:</strong> cuando una funcionalidad
+        habilitada requiera procesar instrucciones o información mediante estos servicios.
+      </li>
+      <li>
+        <strong>Canales de venta e integraciones:</strong> cuando conectes voluntariamente
+        servicios externos y autorices el intercambio de información necesario para su
+        funcionamiento.
+      </li>
+      <li>
+        <strong>Autoridades competentes:</strong> cuando exista una obligación legal,
+        requerimiento válido o mandato de autoridad competente.
       </li>
     </ul>
+
+    <p>
+      Cuando un proveedor trate datos personales por nuestra cuenta, procuraremos establecer
+      las condiciones contractuales y medidas necesarias para que los utilice únicamente
+      conforme a las instrucciones autorizadas y a la normativa aplicable.
+    </p>
+
+    <p>
+      Los servicios de terceros pueden estar sujetos a sus propias políticas de privacidad
+      y condiciones de uso. FazSeller no controla las prácticas de privacidad de esos servicios
+      cuando actúan como responsables independientes.
+    </p>
+
+    <p>
+      En caso de una reorganización empresarial, fusión o transferencia de activos, los datos
+      podrán ser comunicados en la medida permitida por la ley y manteniendo las garantías
+      de protección correspondientes.
+    </p>
   </section>
 
   <section id="transferencias">
-    <h2>6. Transferencias internacionales</h2>
+    <h2>9. Transferencias internacionales</h2>
+
     <p>
-      Algunos proveedores pueden almacenar o procesar datos fuera del Perú. En esos casos nos
-      aseguramos de que ofrezcan un nivel adecuado de protección, mediante contratos y medidas de
-      seguridad acordes a la normativa aplicable.
+      Algunos proveedores tecnológicos utilizados para operar FazSeller pueden almacenar
+      o procesar información en servidores ubicados fuera del Perú.
+    </p>
+
+    <p>
+      Cuando exista un flujo transfronterizo de datos personales, adoptaremos las medidas
+      contractuales, organizativas y de seguridad exigidas por la normativa peruana para
+      garantizar un nivel adecuado de protección.
+    </p>
+
+    <p>
+      Los países de destino y los proveedores concretos dependerán de la infraestructura
+      y los servicios externos que se encuentren efectivamente contratados y habilitados.
+      Esta información deberá estar disponible para los titulares a través de los canales
+      de contacto indicados en esta política.
     </p>
   </section>
 
   <section id="conservacion">
-    <h2>7. Cuánto tiempo los conservamos</h2>
+    <h2>10. Conservación de los datos</h2>
+
     <p>
-      Conservamos tus datos mientras tu cuenta esté activa. Al cerrarla, los eliminamos o
-      anonimizamos en un plazo razonable, salvo los que debamos guardar por obligaciones legales,
-      contables o para la defensa ante reclamos.
+      Conservaremos los datos personales únicamente durante el tiempo necesario para cumplir
+      las finalidades para las que fueron recopilados, prestar el servicio y atender las
+      obligaciones legales aplicables.
+    </p>
+
+    <p>Los criterios de conservación incluyen:</p>
+
+    <ul>
+      <li>
+        <strong>Datos de cuenta:</strong> mientras la cuenta permanezca activa y durante el
+        periodo adicional necesario para atender obligaciones o responsabilidades legales.
+      </li>
+      <li>
+        <strong>Datos de facturación y transacciones:</strong> durante los plazos exigidos
+        por las normas tributarias, contables y demás disposiciones aplicables.
+      </li>
+      <li>
+        <strong>Datos de soporte y seguridad:</strong> durante el tiempo necesario para
+        atender solicitudes, investigar incidencias y proteger la plataforma.
+      </li>
+      <li>
+        <strong>Datos de marketing:</strong> hasta que retires tu consentimiento u ocurra
+        otra circunstancia que haga innecesario su tratamiento.
+      </li>
+      <li>
+        <strong>Datos tratados por cuenta de nuestros usuarios:</strong> conforme a las
+        instrucciones del responsable, los acuerdos aplicables y los plazos legales.
+      </li>
+    </ul>
+
+    <p>
+      Cuando corresponda, los datos serán eliminados, anonimizados o devueltos al responsable
+      del tratamiento. Podrán conservarse determinados registros cuando exista una obligación
+      legal o resulte necesario para formular, ejercer o defender reclamaciones.
     </p>
   </section>
 
   <section id="seguridad">
-    <h2>8. Seguridad</h2>
+    <h2>11. Seguridad de la información</h2>
+
     <p>
-      Aplicamos medidas técnicas y organizativas razonables, como cifrado en tránsito, control de
-      accesos y copias de respaldo. Ningún sistema es completamente infalible, por lo que te
-      recomendamos usar una contraseña única y segura, y avisarnos de cualquier incidente.
+      Aplicamos medidas técnicas y organizativas razonables y proporcionales a los riesgos
+      del tratamiento para proteger los datos personales frente a pérdida, alteración,
+      divulgación o acceso no autorizado.
+    </p>
+
+    <p>Estas medidas pueden incluir, según corresponda:</p>
+
+    <ul>
+      <li>Controles de acceso y gestión de permisos.</li>
+      <li>Protección de credenciales y mecanismos de autenticación.</li>
+      <li>Cifrado de comunicaciones cuando corresponda.</li>
+      <li>Registros de actividad y mecanismos de supervisión.</li>
+      <li>Copias de respaldo y procedimientos de recuperación.</li>
+      <li>Medidas de prevención y respuesta ante incidentes de seguridad.</li>
+    </ul>
+
+    <p>
+      Ningún sistema puede garantizar una seguridad absoluta. Por ello, también recomendamos
+      utilizar contraseñas seguras, no compartir credenciales y mantener protegidos los
+      dispositivos desde los que accedes a FazSeller.
+    </p>
+
+    <p>
+      Si detectas un acceso no autorizado o una posible vulnerabilidad relacionada con tu
+      cuenta, comunícate con nosotros a través del correo de privacidad indicado en esta
+      política.
     </p>
   </section>
 
   <section id="derechos">
-    <h2>9. Tus derechos</h2>
-    <p>Como titular de tus datos, puedes ejercer en cualquier momento tus derechos de:</p>
-    <ul>
-      <li><strong>Acceso:</strong> saber qué datos tuyos tratamos.</li>
-      <li><strong>Rectificación:</strong> actualizar o corregir datos inexactos.</li>
-      <li><strong>Cancelación:</strong> solicitar la supresión de tus datos.</li>
-      <li><strong>Oposición:</strong> oponerte a ciertos tratamientos.</li>
-      <li><strong>Revocar tu consentimiento</strong> cuando este sea la base del tratamiento.</li>
-    </ul>
+    <h2>12. Derechos de los titulares</h2>
+
     <p>
-      Para ejercerlos, escríbenos a
-      <a href={`mailto:${company.privacyEmail}`}>{company.privacyEmail}</a> indicando tu
-      solicitud y adjuntando un documento que acredite tu identidad. Responderemos dentro de los
-      plazos que establece la ley.
+      Conforme a la Ley N.° 29733, puedes ejercer los derechos reconocidos sobre tus datos
+      personales, entre ellos:
     </p>
+
+    <ul>
+      <li>
+        <strong>Información:</strong> conocer las condiciones del tratamiento de tus datos.
+      </li>
+      <li>
+        <strong>Acceso:</strong> conocer qué datos personales tratamos sobre ti y obtener
+        información sobre su tratamiento.
+      </li>
+      <li>
+        <strong>Rectificación:</strong> solicitar la actualización, inclusión o corrección
+        de datos inexactos, incompletos o desactualizados.
+      </li>
+      <li>
+        <strong>Cancelación:</strong> solicitar la supresión de tus datos cuando corresponda
+        conforme a la normativa.
+      </li>
+      <li>
+        <strong>Oposición:</strong> oponerte al tratamiento en los supuestos reconocidos
+        por la ley.
+      </li>
+        <li>
+        <strong>Revocación del consentimiento:</strong> retirar la autorización otorgada
+        cuando el tratamiento se base en tu consentimiento.
+      </li>
+    </ul>
+
+    <h3>12.1. Cómo ejercer tus derechos</h3>
+
     <p>
-      Si consideras que no atendimos tu solicitud, puedes acudir a la Autoridad Nacional de
-      Protección de Datos Personales del Ministerio de Justicia y Derechos Humanos.
+      Puedes presentar una solicitud gratuita a través del correo
+      <a href={`mailto:${privacyEmail}`}>{privacyEmail}</a>, indicando:
+    </p>
+
+    <ul>
+      <li>Tu nombre completo.</li>
+      <li>El derecho que deseas ejercer.</li>
+      <li>Una descripción clara de tu solicitud.</li>
+      <li>Un medio de contacto para recibir nuestra respuesta.</li>
+      <li>La documentación necesaria para verificar tu identidad o representación, cuando corresponda.</li>
+    </ul>
+
+    <p>
+      Podremos solicitar información adicional cuando sea razonablemente necesaria para
+      verificar tu identidad y evitar que los datos sean entregados a personas no autorizadas.
+    </p>
+
+    <h3>12.2. Plazos de atención</h3>
+
+    <p>
+      Atenderemos las solicitudes dentro de los plazos establecidos por la normativa peruana
+      vigente. Como regla general, los plazos máximos son:
+    </p>
+
+    <ul>
+      <li><strong>Derecho de información:</strong> ocho (8) días hábiles.</li>
+      <li><strong>Derecho de acceso:</strong> veinte (20) días hábiles.</li>
+      <li>
+        <strong>Rectificación, cancelación y oposición:</strong> diez (10) días hábiles.
+      </li>
+    </ul>
+
+    <p>
+      Los plazos se computan conforme a las reglas legales aplicables y podrán ampliarse
+      cuando la normativa lo permita y exista una justificación válida.
+    </p>
+
+    <h3>12.3. Reclamación ante la autoridad</h3>
+
+    <p>
+      Si consideras que tu solicitud no fue atendida correctamente o que tus derechos han
+      sido afectados, puedes acudir a la Autoridad Nacional de Protección de Datos Personales
+      del Ministerio de Justicia y Derechos Humanos para ejercer los mecanismos de tutela
+      previstos por la normativa.
     </p>
   </section>
 
   <section id="cookies">
-    <h2>10. Cookies</h2>
+    <h2>13. Cookies y tecnologías similares</h2>
+
     <p>
-      Usamos cookies y tecnologías similares para que el sitio funcione (por ejemplo, mantener tu
-      sesión iniciada), recordar preferencias y entender cómo se usa el Servicio. Puedes
-      configurar o bloquear las cookies desde tu navegador, aunque algunas funciones podrían
-      dejar de funcionar correctamente.
+      FazSeller puede utilizar cookies y tecnologías similares para permitir el funcionamiento
+      del sitio web y de la plataforma, mantener sesiones, recordar preferencias, proteger
+      cuentas y obtener información sobre el uso del servicio.
+    </p>
+
+    <h3>13.1. Cookies necesarias</h3>
+    <p>
+      Son aquellas indispensables para proporcionar funcionalidades solicitadas por el usuario,
+      como mantener una sesión iniciada, gestionar la autenticación y proteger la plataforma.
+    </p>
+
+    <h3>13.2. Cookies de preferencias y analítica</h3>
+    <p>
+      Pueden utilizarse para recordar configuraciones y comprender cómo se utiliza el sitio,
+      identificar errores y mejorar la experiencia. Cuando la normativa lo requiera,
+      solicitaremos tu consentimiento antes de activarlas.
+    </p>
+
+    <h3>13.3. Gestión de cookies</h3>
+    <p>
+      Puedes configurar tus preferencias mediante las opciones que habilitemos en el sitio
+      web y gestionar o bloquear cookies desde tu navegador. Ten en cuenta que desactivar
+      determinadas cookies necesarias puede afectar el funcionamiento de algunas
+      funcionalidades.
+    </p>
+
+    <p>
+      La información específica sobre las cookies utilizadas, sus proveedores, finalidades
+      y duración deberá estar disponible en el mecanismo de configuración o en la información
+      complementaria que publiquemos.
     </p>
   </section>
 
   <section id="menores">
-    <h2>11. Menores de edad</h2>
+    <h2>14. Menores de edad</h2>
+
     <p>
-      {company.brand} está dirigido a personas mayores de 18 años. No recopilamos
-      intencionalmente datos de menores. Si detectamos que lo hicimos, los eliminaremos.
+      FazSeller es una plataforma orientada a personas que cuentan con capacidad legal
+      para contratar y administrar actividades comerciales.
+    </p>
+
+    <p>
+      No buscamos recopilar deliberadamente datos personales de menores de edad. Si tomamos
+      conocimiento de que se han recopilado datos de un menor sin las autorizaciones o
+      condiciones legalmente necesarias, adoptaremos las medidas que correspondan.
     </p>
   </section>
 
   <section id="cambios">
-    <h2>12. Cambios en esta política</h2>
+    <h2>15. Cambios en esta política</h2>
+
     <p>
-      Podemos actualizar esta política para reflejar cambios en el Servicio o en la normativa.
-      Publicaremos la versión vigente con su fecha y, si el cambio es importante, te lo
-      avisaremos por correo o dentro del Servicio.
+      Podemos actualizar esta política para reflejar cambios en nuestras funcionalidades,
+      proveedores, prácticas de tratamiento o normativa aplicable.
+    </p>
+
+    <p>
+      Publicaremos la versión vigente en esta página indicando su fecha de actualización.
+      Cuando los cambios sean relevantes, procuraremos comunicarlos mediante correo
+      electrónico o avisos dentro de la plataforma.
+    </p>
+
+    <p>
+      Cuando una modificación implique una nueva finalidad que requiera consentimiento,
+      solicitaremos la autorización correspondiente antes de realizar ese tratamiento.
     </p>
   </section>
 
   <section id="contacto">
-    <h2>13. Contacto</h2>
+    <h2>16. Contacto y reclamaciones</h2>
+
     <p>
-      Para cualquier consulta sobre privacidad, escríbenos a
-      <a href={`mailto:${company.privacyEmail}`}>{company.privacyEmail}</a>.
+      Si tienes consultas sobre esta política, el tratamiento de tus datos personales
+      o deseas ejercer tus derechos, puedes comunicarte con nosotros:
+    </p>
+
+    <ul>
+      <li><strong>Empresa:</strong> {company.legalName}</li>
+      <li><strong>Correo:</strong> <a href={`mailto:${privacyEmail}`}>{privacyEmail}</a></li>
+      <li><strong>Domicilio:</strong> {company.address}</li>
+    </ul>
+
+    <p>
+      También puedes utilizar los canales de reclamación y atención al usuario que
+      correspondan, incluido el Libro de Reclamaciones cuando resulte exigible.
     </p>
   </section>
 </LegalLayout>

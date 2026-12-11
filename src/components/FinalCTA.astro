@@ -1,25 +1,104 @@
 ---
-import Icon from './Icon.astro';
+import Icon from './Icon.astro'
+
+const whatsapp = `https://wa.me/51999999999?text=${encodeURIComponent('Hola FazSeller, quisiera conocer más sobre sus herramientas para sellers.')}`
 ---
-<section class="section fin">
-  <div class="container">
-    <div class="box reveal">
-      <div class="shine" aria-hidden="true"></div>
-      <h2>Automatiza. Sincroniza. <br />Escala.</h2>
-      <p>Empieza hoy con tus catálogos, etiquetas y SKU. Lo demás viene en camino.</p>
-      <div class="a">
-        <a href="#herramientas" class="btn btn-light">Empezar gratis <Icon name="arrow" size={18} /></a>
-        <a href="#proximamente" class="btn ghost">Unirme a la lista de espera</a>
+
+<section class='section fin'>
+  <div class='container'>
+    <div class='box reveal'>
+      <svg class='bolt' viewBox='0 0 40 40' fill='none' aria-hidden='true'>
+        <path d='M25 2 6 23h11l-4 15L34 15H22z' fill='currentColor' />
+      </svg>
+
+      <h2>
+        ¿Listo para <span class='hl'>simplificar tu trabajo?</span>
+      </h2>
+
+      <p>Empieza gratis y deja tus productos listos para vender.</p>
+
+      <div class='actions'>
+        <a href='#planes' class='btn btn-primary'>
+          Empezar gratis <Icon name='arrow' size={18} />
+        </a>
+        <a
+          href={whatsapp}
+          class='btn ghost'
+          target='_blank'
+          rel='noopener noreferrer'
+        >
+          Hablar por WhatsApp
+        </a>
       </div>
     </div>
   </div>
 </section>
+
 <style>
-  .fin { padding-top: 0; }
-  .box { position: relative; overflow: hidden; text-align: center; padding: clamp(3rem, 7vw, 5.5rem) 1.5rem; border-radius: 32px; background: linear-gradient(135deg, var(--blue), var(--navy)); color: #cfd4ff; display: grid; gap: 1.3rem; justify-items: center; box-shadow: var(--shadow-lg); }
-  .shine { position: absolute; inset: -40% auto auto -10%; width: 60%; aspect-ratio: 1; background: radial-gradient(closest-side, rgb(255 255 255 / .25), transparent); }
-  h2 { position: relative; color: #fff; font-size: clamp(2.2rem, 5.4vw, 4rem); font-weight: 800; }
-  p { position: relative; max-width: 50ch; font-size: 1.1rem; }
-  .a { position: relative; display: flex; flex-wrap: wrap; gap: .9rem; justify-content: center; }
-  .ghost { color: #fff; border-color: rgb(255 255 255 / .4); } .ghost:hover { background: rgb(255 255 255 / .12); }
+  .fin {
+    padding-top: 0;
+  }
+
+  .box {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    gap: 0.9rem;
+    justify-items: center;
+    padding: clamp(2.25rem, 5vw, 3.5rem) 1.5rem;
+    text-align: center;
+    color: #dfe3ff;
+    border-radius: 24px;
+    background:
+      radial-gradient(ellipse 80% 120% at 85% 0%, #4a5bff 0%, transparent 55%),
+      linear-gradient(135deg, var(--blue), var(--navy));
+    box-shadow: var(--shadow-lg);
+  }
+
+  .bolt {
+    position: absolute;
+    z-index: -1;
+    width: 260px;
+    right: -40px;
+    bottom: -60px;
+    color: rgb(255 255 255 / 0.08);
+    rotate: -10deg;
+  }
+
+  h2 {
+    color: #fff;
+    font-size: clamp(1.7rem, 3.8vw, 2.7rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+  }
+
+  /* Subrayado en el acento de marca */
+  .hl {
+    background: linear-gradient(var(--accent), var(--accent)) 0 92% / 100%
+      0.14em no-repeat;
+    padding-bottom: 0.08em;
+  }
+
+  p {
+    max-width: 54ch;
+    font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.7rem;
+    margin-top: 0.3rem;
+  }
+
+  .ghost {
+    color: #fff;
+    border-color: rgb(255 255 255 / 0.4);
+  }
+  .ghost:hover {
+    background: rgb(255 255 255 / 0.12);
+    transform: translateY(-2px);
+  }
 </style>

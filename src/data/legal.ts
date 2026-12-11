@@ -6,7 +6,7 @@ export const company = {
   legalName: 'TODO: Razón social completa', // Ej.: FazSeller S.A.C.
   ruc: 'TODO: RUC',
   address: 'TODO: Dirección fiscal, Trujillo, Perú',
-  email: 'hola@fazseller.com',
+  email: 'contacto@fazseller.com',
   privacyEmail: 'privacidad@fazseller.com',
   domain: 'fazseller.com',
   country: 'Perú',

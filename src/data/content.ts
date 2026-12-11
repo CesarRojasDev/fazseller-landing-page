@@ -78,31 +78,13 @@ export const benefits = [
 ] as const
 
 export const faqs = [
-  {
-    q: '¿Qué es FazSeller?',
-    a: 'Es una plataforma de herramientas para vendedores de e-commerce: generador de catálogos, de etiquetas, de SKU y más, pensada para ahorrarte horas de trabajo manual.',
-  },
-  {
-    q: '¿Necesito experiencia previa para usarlo?',
-    a: 'No. Si recién empiezas a vender, las plantillas te guían paso a paso. Si ya tienes experiencia, puedes personalizar reglas, formatos y trabajar en lote.',
-  },
-  {
-    q: '¿Con qué marketplaces funciona?',
-    a: 'Los archivos que generas son compatibles con los principales marketplaces. Estamos ampliando integraciones progresivamente.',
-  },
-  {
-    q: '¿Qué es la actualización de stock y precio?',
-    a: 'Será la próxima gran función: mantener tu inventario y precios sincronizados entre tus canales de venta. Únete a la lista de espera para acceso anticipado.',
-  },
-  {
-    q: '¿Tiene costo?',
-    a: 'Puedes empezar gratis con hasta 50 productos. Todos los planes incluyen todas las funcionalidades; solo cambia la cantidad de productos que gestionas.',
-  },
-  {
-    q: '¿Qué pasa si mi catálogo crece?',
-    a: 'Puedes subir de plan en cualquier momento. Tus datos y configuraciones se conservan.',
-  },
-] as const
+  { q: '¿Qué es FazSeller?', a: 'Herramientas para vendedores de e-commerce: generas catálogos, etiquetas y SKU en minutos, y pronto podrás actualizar stock y precio.' },
+  { q: '¿Tiene costo?', a: 'Puedes empezar gratis. Todos los planes incluyen todas las funcionalidades; solo cambia la cantidad de productos que gestionas.' },
+  { q: '¿Qué pasa si mi catálogo crece?', a: 'Puedes subir de plan en cualquier momento. Tus datos y configuraciones se conservan.' },
+  { q: '¿Necesito experiencia previa?', a: 'No. Las plantillas te guían paso a paso. Si ya vendes a escala, puedes personalizar formatos y trabajar en lote.' },
+  { q: '¿Cómo subo mis productos?', a: 'Puedes importar un archivo Excel o CSV, o registrarlos manualmente, como prefieras.' },
+  { q: '¿Con qué canales de venta puedo usarlo?', a: 'Los archivos que generas (catálogos, etiquetas y SKU) sirven para los principales marketplaces y tiendas. Estamos ampliando integraciones poco a poco.' },
+] as const;
 
 export const currency = '$'
 
