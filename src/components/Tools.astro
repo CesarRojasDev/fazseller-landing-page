@@ -1,22 +1,25 @@
+
 ---
 import Icon from './Icon.astro';
 import { tools } from '../data/content';
 
-// Íconos propios para las herramientas nuevas (si no existen en Icon.astro)
+// Íconos propios para las herramientas nuevas
 const customIcons: Record<string, string> = {
   cart: 'M3 4h2l2.2 10.2a1.5 1.5 0 0 0 1.5 1.3h8.1a1.5 1.5 0 0 0 1.4-1l2-6.2H6.2M9.5 20h.01M17 20h.01',
   chart: 'M4 19V5M4 19h16M8 15l3.5-4 3 2.5L20 7',
 };
 
-// Datos de ejemplo para las demos visuales
+// Datos de ejemplo
 const purchases = [
   { name: 'Textil Lima', qty: '+40 u', total: 'S/ 1,200' },
   { name: 'Calzados Norte', qty: '+24 u', total: 'S/ 2,160' },
   { name: 'Importadora Sol', qty: '+60 u', total: 'S/ 840' },
 ];
+
 const bars = [38, 58, 46, 74, 62, 90, 70];
 
-const has = (t: { title: string }, word: string) => t.title.toLowerCase().includes(word);
+const has = (t: { title: string }, word: string) =>
+  t.title.toLowerCase().includes(word);
 ---
 
 <section class="section tools" id="herramientas">
@@ -37,11 +40,20 @@ const has = (t: { title: string }, word: string) => t.title.toLowerCase().includ
         tools
           .filter((t) => t.size !== 'sm')
           .map((t, i) => (
-            <article class={`card ${t.size} reveal`} style={`--d:${i * 90}ms`}>
+            <article
+              class={`card ${t.size} reveal`}
+              style={`--d:${i * 90}ms`}
+            >
               <div class="top">
                 <span class="ic">
                   {customIcons[t.icon] ? (
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="22"
+                      height="22"
+                      fill="none"
+                      aria-hidden="true"
+                    >
                       <path
                         d={customIcons[t.icon]}
                         stroke="currentColor"
@@ -54,13 +66,18 @@ const has = (t: { title: string }, word: string) => t.title.toLowerCase().includ
                     <Icon name={t.icon} size={22} />
                   )}
                 </span>
-                <span class={`badge ${t.tag === 'Disponible' ? 'badge-live' : 'badge-soon'}`}>
+
+                <span
+                  class={`badge ${t.tag === 'Disponible' ? 'badge-live' : 'badge-soon'}`}
+                >
                   {t.tag}
                 </span>
               </div>
 
-              <h3>{t.title}</h3>
-              <p>{t.desc}</p>
+              <div class="card-heading">
+                <h3>{t.title}</h3>
+                <p>{t.desc}</p>
+              </div>
 
               {t.size === 'lg' && (
                 <div class="demo" aria-hidden="true">
@@ -72,17 +89,17 @@ const has = (t: { title: string }, word: string) => t.title.toLowerCase().includ
 
               {has(t, 'etiquetas') && (
                 <div class="lbl" aria-hidden="true">
-                  <span>SKU-0042</span>
+                  <span>MOCH-URB-U</span>
                   <div class="bars" />
-                  <strong>S/ 24.90</strong>
+                  <strong>S/ 39.00</strong>
                 </div>
               )}
 
               {has(t, 'sku') && (
                 <div class="sku" aria-hidden="true">
-                  <code>POLO-AZL-M</code>
-                  <code>POLO-AZL-L</code>
-                  <code>POLO-NGR-M</code>
+                  <code>MOCH-URB-U</code>
+                  <code>GORR-CLA-U</code>
+                  <code>ZAPA-RUN-42</code>
                 </div>
               )}
 
@@ -118,9 +135,14 @@ const has = (t: { title: string }, word: string) => t.title.toLowerCase().includ
 
     <aside class="soon reveal" aria-label="Próximas herramientas">
       <div class="soon-info">
-        <span class="soon-tag"><span class="dot"></span>Muy pronto</span>
+        <span class="soon-tag">
+          <span class="dot"></span>
+          Muy pronto
+        </span>
+
         <p>
-          Actualización de <strong>stock y precio</strong> y nuevas herramientas
+          Actualización de <strong>stock y precio</strong>,
+          <strong>envío programado de catálogos</strong> y nuevas herramientas
           para tu e-commerce.
         </p>
       </div>
@@ -128,7 +150,13 @@ const has = (t: { title: string }, word: string) => t.title.toLowerCase().includ
       <a href="/#proximamente" class="soon-link">
         Ver qué viene
         <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
-          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path
+            d="M3 8h10M9 4l4 4-4 4"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
         </svg>
       </a>
     </aside>
@@ -140,70 +168,88 @@ const has = (t: { title: string }, word: string) => t.title.toLowerCase().includ
     padding-block: clamp(3rem, 6vw, 5rem);
   }
 
+  /* Bento Grid */
   .bento {
     margin-top: clamp(1.8rem, 3.5vw, 2.4rem);
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 1rem;
   }
 
-  /* Por defecto cada tarjeta ocupa la mitad (3 de 6 columnas) */
+  /* Tarjetas: mismo lenguaje visual que la tarjeta empresarial */
   .card {
     grid-column: span 3;
     position: relative;
     overflow: hidden;
+    min-width: 0;
     background: #fff;
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    padding: 1.4rem;
+    padding: 1.6rem;
     display: grid;
-    gap: 0.6rem;
+    gap: 1rem;
     align-content: start;
+    box-shadow: var(--shadow-sm);
     transition:
       transform 0.3s,
       box-shadow 0.3s,
       border-color 0.3s;
   }
+
   .card:hover {
     transform: translateY(-3px);
+    border-color: var(--blue);
     box-shadow: var(--shadow-lg);
-    border-color: #c9d0ff;
   }
 
   .card.lg {
     grid-column: span 4;
     grid-row: span 2;
     grid-template-rows: auto auto auto 1fr;
-    background: linear-gradient(160deg, #fff 40%, #eef0ff);
   }
+
   .card.md {
     grid-column: span 2;
   }
-  /* size: 'wide' usa el valor por defecto (span 3): ideal para Compras y Ventas */
 
+  /* Cabecera */
   .top {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 1rem;
   }
+
   .ic {
     display: grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
+    width: 52px;
+    height: 52px;
+    flex: none;
+    border-radius: 14px;
     background: var(--blue-soft);
+    border: 1px solid rgb(19 19 242 / 0.08);
     color: var(--blue);
   }
-  h3 {
-    margin-top: 0.3rem;
-    font-size: 1.15rem;
-    font-weight: 700;
-    letter-spacing: -0.015em;
+
+  .card-heading {
+    display: grid;
+    gap: 0.4rem;
   }
+
+  .card h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--deep-blue);
+  }
+
   .card p {
+    margin: 0;
     font-size: 0.92rem;
-    line-height: 1.55;
+    line-height: 1.6;
     color: var(--muted);
     max-width: 52ch;
   }
@@ -211,12 +257,18 @@ const has = (t: { title: string }, word: string) => t.title.toLowerCase().includ
   /* Demo: catálogos */
   .demo {
     align-self: end;
-    margin-top: 0.6rem;
+    margin-top: 0.4rem;
     display: flex;
     gap: 0.75rem;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--snow);
   }
+
   .pg {
     flex: 1;
+    min-width: 0;
     background: #fff;
     border: 1px solid var(--line);
     border-radius: 10px;
@@ -225,17 +277,20 @@ const has = (t: { title: string }, word: string) => t.title.toLowerCase().includ
     gap: 0.4rem;
     box-shadow: var(--shadow-sm);
   }
+
   .pg i {
     display: block;
     aspect-ratio: 4 / 3;
     border-radius: 7px;
-    background: linear-gradient(135deg, #dfe3ff, #8f9bff);
+    background: #e8ebff;
   }
+
   .pg b {
     height: 6px;
     border-radius: 4px;
     background: var(--line);
   }
+
   .pg b:last-child {
     width: 55%;
     background: var(--blue);
@@ -247,14 +302,16 @@ const has = (t: { title: string }, word: string) => t.title.toLowerCase().includ
     margin-top: 0.4rem;
     display: grid;
     gap: 0.35rem;
-    padding: 0.65rem;
+    padding: 0.8rem;
     border: 1px dashed #aab2e8;
     border-radius: 10px;
+    background: var(--snow);
     font: 600 0.72rem var(--font-head);
     color: var(--navy);
   }
+
   .bars {
-    height: 22px;
+    height: 26px;
     background: repeating-linear-gradient(
       90deg,
       var(--deep-blue) 0 2px,
@@ -263,6 +320,7 @@ const has = (t: { title: string }, word: string) => t.title.toLowerCase().includ
       transparent 6px 9px
     );
   }
+
   .lbl strong {
     font-size: 0.95rem;
     color: var(--blue);
@@ -273,8 +331,13 @@ const has = (t: { title: string }, word: string) => t.title.toLowerCase().includ
     margin-top: 0.4rem;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem;
+    gap: 0.4rem;
+    padding: 0.8rem;
+    background: var(--snow);
+    border: 1px solid var(--line);
+    border-radius: 10px;
   }
+
   .sku code {
     font:
       600 0.7rem 'SF Mono',
@@ -282,14 +345,14 @@ const has = (t: { title: string }, word: string) => t.title.toLowerCase().includ
       monospace;
     background: var(--blue-soft);
     color: var(--navy);
-    padding: 0.25rem 0.5rem;
+    padding: 0.35rem 0.55rem;
     border-radius: 7px;
   }
 
   /* Demo: compras */
   .mini {
     list-style: none;
-    margin: 0.5rem 0 0;
+    margin: 0.4rem 0 0;
     padding: 0;
     display: grid;
     border: 1px solid var(--line);
@@ -297,22 +360,26 @@ const has = (t: { title: string }, word: string) => t.title.toLowerCase().includ
     background: #fff;
     overflow: hidden;
   }
+
   .mini li {
     display: grid;
     grid-template-columns: 1fr auto auto;
     gap: 0.8rem;
     align-items: center;
-    padding: 0.55rem 0.75rem;
+    padding: 0.65rem 0.75rem;
     font-size: 0.8rem;
     border-top: 1px solid var(--line);
   }
+
   .mini li:first-child {
     border-top: 0;
   }
+
   .mini .nm {
     font-weight: 600;
     color: var(--navy);
   }
+
   .mini em {
     font-style: normal;
     font-size: 0.7rem;
@@ -322,6 +389,7 @@ const has = (t: { title: string }, word: string) => t.title.toLowerCase().includ
     padding: 0.15rem 0.45rem;
     border-radius: 999px;
   }
+
   .mini b {
     min-width: 4.5rem;
     text-align: right;
@@ -331,47 +399,53 @@ const has = (t: { title: string }, word: string) => t.title.toLowerCase().includ
 
   /* Demo: ventas */
   .sales {
-    margin-top: 0.5rem;
+    margin-top: 0.4rem;
     display: grid;
     gap: 0.7rem;
-    padding: 0.8rem 0.9rem;
+    padding: 1rem;
     border: 1px solid var(--line);
     border-radius: 10px;
-    background: #fff;
+    background: var(--snow);
   }
+
   .kpi {
     display: flex;
     align-items: baseline;
     gap: 0.6rem;
   }
+
   .kpi strong {
     font-size: 1.15rem;
     font-weight: 700;
     letter-spacing: -0.02em;
     color: var(--navy);
   }
+
   .kpi em {
     font-style: normal;
     font-size: 0.72rem;
     font-weight: 600;
     color: #12894f;
   }
+
   .spark {
     display: flex;
     align-items: flex-end;
     gap: 0.4rem;
     height: 56px;
   }
+
   .spark i {
     flex: 1;
     border-radius: 4px 4px 2px 2px;
-    background: linear-gradient(180deg, #8f9bff, #dfe3ff);
-  }
-  .spark i:nth-child(6) {
-    background: linear-gradient(180deg, var(--blue), #8f9bff);
+    background: #dfe3ff;
   }
 
-  /* Franja "Muy pronto" */
+  .spark i:nth-child(6) {
+    background: var(--blue);
+  }
+
+  /* Franja: próximamente */
   .soon {
     margin-top: 1.2rem;
     display: flex;
@@ -379,11 +453,12 @@ const has = (t: { title: string }, word: string) => t.title.toLowerCase().includ
     justify-content: space-between;
     gap: 1rem 1.5rem;
     flex-wrap: wrap;
-    padding: 0.9rem 1.1rem 0.9rem 1.2rem;
-    border-radius: 12px;
-    background: var(--accent-soft);
-    border: 1px solid var(--accent-line);
-    color: var(--accent-ink);
+    padding: 1rem 1.2rem;
+    border-radius: var(--radius);
+    background: #fff;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    color: var(--muted);
   }
 
   .soon-info {
@@ -399,18 +474,24 @@ const has = (t: { title: string }, word: string) => t.title.toLowerCase().includ
     line-height: 1.5;
   }
 
+  .soon-info strong {
+    color: var(--deep-blue);
+    font-weight: 600;
+  }
+
   .soon-tag {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    padding: 0.3rem 0.7rem;
+    padding: 0.35rem 0.75rem;
     font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     white-space: nowrap;
-    background: #fff;
-    border: 1px solid var(--accent-line);
+    color: var(--blue);
+    background: var(--blue-soft);
+    border: 1px solid rgb(19 19 242 / 0.1);
     border-radius: 999px;
   }
 
@@ -418,14 +499,14 @@ const has = (t: { title: string }, word: string) => t.title.toLowerCase().includ
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 0 3px rgb(255 138 61 / 0.25);
+    background: var(--blue);
+    box-shadow: 0 0 0 3px rgb(19 19 242 / 0.12);
     animation: pulse 2s ease-in-out infinite;
   }
 
   @keyframes pulse {
     50% {
-      box-shadow: 0 0 0 6px rgb(255 138 61 / 0);
+      box-shadow: 0 0 0 6px rgb(19 19 242 / 0);
     }
   }
 
@@ -437,29 +518,36 @@ const has = (t: { title: string }, word: string) => t.title.toLowerCase().includ
     font-size: 0.88rem;
     font-weight: 600;
     white-space: nowrap;
-    color: var(--accent-ink);
-    background: #fff;
-    border: 1px solid var(--accent-line);
-    border-radius: 8px;
+    color: var(--blue);
+    background: var(--blue-soft);
+    border: 1px solid rgb(19 19 242 / 0.1);
+    border-radius: 9px;
     transition:
       transform 0.25s ease,
+      border-color 0.25s ease,
       box-shadow 0.25s ease;
   }
+
   .soon-link svg {
     transition: transform 0.25s ease;
   }
+
   .soon-link:hover {
     transform: translateY(-1px);
-    box-shadow: 0 6px 14px -6px rgb(255 138 61 / 0.5);
+    border-color: var(--blue);
+    box-shadow: 0 6px 14px -8px rgb(19 19 242 / 0.3);
   }
+
   .soon-link:hover svg {
     transform: translateX(3px);
   }
+
   .soon-link:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--blue);
     outline-offset: 3px;
   }
 
+  /* Responsive */
   @media (max-width: 900px) {
     .card,
     .card.lg,
@@ -467,22 +555,35 @@ const has = (t: { title: string }, word: string) => t.title.toLowerCase().includ
       grid-column: span 6;
       grid-row: auto;
     }
+
     .card.lg {
       grid-template-rows: none;
     }
   }
 
   @media (max-width: 560px) {
+    .card {
+      padding: 1.4rem;
+    }
+
+    .ic {
+      width: 48px;
+      height: 48px;
+    }
+
     .soon {
       flex-direction: column;
       align-items: stretch;
     }
+
     .soon-link {
       justify-content: center;
     }
+
     .mini li {
       grid-template-columns: 1fr auto;
     }
+
     .mini li em {
       display: none;
     }
@@ -494,9 +595,11 @@ const has = (t: { title: string }, word: string) => t.title.toLowerCase().includ
     .soon-link svg {
       transition: none;
     }
+
     .card:hover {
       transform: none;
     }
+
     .dot {
       animation: none;
     }

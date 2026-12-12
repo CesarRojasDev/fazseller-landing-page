@@ -1,4 +1,3 @@
-
 ---
 import LegalLayout from '../layouts/LegalLayout.astro';
 import { company } from '../data/legal';
@@ -55,8 +54,7 @@ const sections = [
       <li><strong>RUC:</strong> {company.ruc}</li>
       <li><strong>Domicilio:</strong> {company.address}</li>
       <li>
-        <strong>Correo de privacidad:</strong>
-        <a href={`mailto:${privacyEmail}`}>{privacyEmail}</a>
+        <strong>Correo de privacidad:</strong> <a href={`mailto:${privacyEmail}`}>{privacyEmail}</a>
       </li>
     </ul>
 
@@ -504,8 +502,7 @@ const sections = [
     <h3>12.1. Cómo ejercer tus derechos</h3>
 
     <p>
-      Puedes presentar una solicitud gratuita a través del correo
-      <a href={`mailto:${privacyEmail}`}>{privacyEmail}</a>, indicando:
+      Puedes presentar una solicitud gratuita a través del correo <a href={`mailto:${privacyEmail}`}>{privacyEmail}</a>, indicando:
     </p>
 
     <ul>

@@ -86,44 +86,75 @@ export const faqs = [
   { q: '¿Con qué canales de venta puedo usarlo?', a: 'Los archivos que generas (catálogos, etiquetas y SKU) sirven para los principales marketplaces y tiendas. Estamos ampliando integraciones poco a poco.' },
 ] as const;
 
-export const currency = '$'
+
+
+export const currency = 'S/'
 
 export const plans = [
   {
     name: 'Free',
     products: '50',
-    desc: 'Descubre FazSeller y arranca tu negocio sin costos.',
+    desc: 'Descubre FazSeller y empieza a organizar tu negocio sin costos.',
     monthly: 0,
     yearly: 0,
     cta: 'Empezar gratis',
     featured: false,
+    features: [
+      'Herramientas esenciales',
+      '3 catálogos PDF al mes',
+      'Plantillas básicas',
+      'Gestión de productos',
+    ],
   },
   {
     name: 'Starter',
     products: '500',
-    desc: 'Controla tus ventas y dale estructura a tu negocio.',
-    monthly: 9,
-    yearly: 7,
+    desc: 'Organiza tus productos y simplifica las tareas de tu negocio.',
+    monthly: 79,
+    yearly: 63,
     cta: 'Elegir Starter',
     featured: false,
+    features: [
+      'Todas las herramientas esenciales',
+      '20 catálogos PDF al mes',
+      'Plantillas estándar',
+      'Importación básica de Excel',
+      'Personalización básica',
+    ],
   },
   {
     name: 'Pro',
     products: '5,000',
-    desc: 'Lleva tu negocio al siguiente nivel sin complicaciones.',
-    monthly: 29,
-    yearly: 23,
+    desc: 'Optimiza tu operación con herramientas avanzadas y mayor capacidad.',
+    monthly: 149,
+    yearly: 119,
     cta: 'Elegir Pro',
     featured: true,
+    features: [
+      'Todo lo de Starter',
+      '100 catálogos PDF al mes',
+      'Generación masiva',
+      'Importación masiva de Excel',
+      'Plantillas avanzadas',
+      'Hasta 3 trabajadores',
+    ],
   },
   {
     name: 'Business',
     products: '12,000',
-    desc: 'Sincroniza tus operaciones masivas y conecta a tu equipo.',
-    monthly: 79,
-    yearly: 63,
+    desc: 'Escala tu negocio con mayor capacidad y gestión de equipo.',
+    monthly: 249,
+    yearly: 199,
     cta: 'Elegir Business',
     featured: false,
+    features: [
+      'Todo lo de Pro',
+      '300 catálogos PDF al mes',
+      'Hasta 5 trabajadores',
+      'Personalización avanzada',
+      'Mayor capacidad de procesamiento',
+      'Soporte prioritario',
+    ],
   },
 ] as const
 

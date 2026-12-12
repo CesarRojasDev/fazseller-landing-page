@@ -1,3 +1,4 @@
+
 ---
 import Icon from './Icon.astro'
 import { plans, allPlansInclude, currency } from '../data/content'
@@ -8,8 +9,8 @@ import { plans, allPlansInclude, currency } from '../data/content'
     <div class='section-head reveal'>
       <span class='eyebrow'>Planes</span>
       <h2>
-        Todas las funciones. <span class='grad-text'
-          >Pagas según tus productos.</span>
+        Todas las funciones.{' '}
+        <span class='grad-text'>Pagas según tus productos.</span>
       </h2>
       <p>
         Sin funciones bloqueadas ni sorpresas: cada plan incluye todo. Elige el
@@ -18,84 +19,150 @@ import { plans, allPlansInclude, currency } from '../data/content'
     </div>
 
     <div class='toggle reveal' role='group' aria-label='Periodo de facturación'>
-      <button type='button' data-period='monthly' aria-pressed='true'
-        >Mensual</button
-      >
-      <button type='button' data-period='yearly' aria-pressed='false'
-        >Anual <span>-20%</span></button
-      >
+      <button type='button' data-period='monthly' aria-pressed='true'>
+        Mensual
+      </button>
+      <button type='button' data-period='yearly' aria-pressed='false'>
+        Anual <span>-20%</span>
+      </button>
     </div>
 
     <div class='plans'>
-      {
-        plans.map((p, i) => (
-          <article
-            class:list={['plan', 'reveal', { featured: p.featured }]}
-            style={`--d:${i * 90}ms`}
-          >
-            {p.featured && <span class='pop'>Más elegido</span>}
+      {plans.map((p, i) => (
+        <article
+          class:list={['plan', 'reveal', { featured: p.featured }]}
+          style={`--d:${i * 90}ms`}
+        >
+          {p.featured && <span class='pop'>Más elegido</span>}
+
+          <div class='plan-heading'>
             <h3>{p.name}</h3>
             <p class='d'>{p.desc}</p>
-            <div class='price' data-monthly={p.monthly} data-yearly={p.yearly}>
-              <>
-                <span class='cur'>{currency}</span>
-                <strong class='amt'>{p.monthly}</strong>
-                <span class='per'>/mes</span>
-              </>
-            </div>
-            <div class='limit'>
-              <Icon name='box' size={18} />
-              <span>
-                Hasta <b>{p.products}</b> productos
-              </span>
-            </div>
-            <a
-              href='#empezar'
-              class:list={['btn', p.featured ? 'btn-primary' : 'btn-secondary']}
-            >
-              {p.cta}
-            </a>
-          </article>
-        ))
-      }
+          </div>
+
+          <div class='price' data-monthly={p.monthly} data-yearly={p.yearly}>
+            <span class='cur'>{currency}</span>
+            <strong class='amt'>{p.monthly}</strong>
+            <span class='per'>/mes</span>
+          </div>
+
+          <div class='limit'>
+            <Icon name='box' size={18} />
+            <span>
+              Hasta <b>{p.products}</b> productos
+            </span>
+          </div>
+
+          <div class='features-container'>
+            <span class='features-title'>¿Qué incluye?</span>
+
+            <ul class='plan-features'>
+              {p.features.map((feature) => (
+                <li>
+                  <span class='feature-check'>
+                    <Icon name='check' size={13} />
+                  </span>
+                  <span class='feature-text'>{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <a
+            href='#empezar'
+            class:list={['btn', p.featured ? 'btn-primary' : 'btn-secondary']}
+          >
+            {p.cta}
+            <Icon name='arrow-right' size={17} />
+          </a>
+        </article>
+      ))}
     </div>
 
     <div class='incl reveal'>
       <h3>Incluido en todos los planes</h3>
+
       <ul>
-        {
-          allPlansInclude.map((f) => (
-            <li>
-              <Icon name='check' size={18} /> {f}
-            </li>
-          ))
-        }
+        {allPlansInclude.map((f) => (
+          <li>
+            <Icon name='check' size={18} />
+            <span>{f}</span>
+          </li>
+        ))}
       </ul>
     </div>
 
-    <p class='ent reveal'>
-      ¿Más de 12,000 productos? <a href='#proximamente'>Escríbenos</a> y armamos un
-      plan a tu medida.
-    </p>
+    <div class='ent reveal'>
+      <span class='ent-ic'>
+        <Icon name='layers' size={22} />
+      </span>
+
+      <div class='ent-txt'>
+        <h3>¿Más de 12,000 productos?</h3>
+        <p>
+          Armamos un plan a tu medida, con el volumen y el acompañamiento que tu
+          catálogo necesita.
+        </p>
+      </div>
+
+      <div class='ent-actions'>
+        <a
+          class='btn btn-primary'
+          href='https://wa.me/51999999999?text=Hola%2C%20quiero%20un%20plan%20a%20medida%20en%20FazSeller'
+          target='_blank'
+          rel='noopener'
+        >
+          Hablar por WhatsApp <Icon name='arrow' size={17} />
+        </a>
+
+        <a class='ent-mail' href='mailto:contacto@fazseller.com'>
+          o escríbenos por correo
+        </a>
+      </div>
+    </div>
   </div>
 </section>
 
 <script>
   const root = document.querySelector('#planes')
-  const buttons = root?.querySelectorAll<HTMLButtonElement>('[data-period]')
-  buttons?.forEach((btn) =>
-    btn.addEventListener('click', () => {
-      const period = btn.dataset.period as 'monthly' | 'yearly'
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)))
-      root?.querySelectorAll<HTMLElement>('.price').forEach((el) => {
-        const amt = el.querySelector('.amt')
-        if (amt) amt.textContent = el.dataset[period] ?? ''
+
+  if (root) {
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-period]')
+
+    const updatePrices = (period: 'monthly' | 'yearly') => {
+      buttons.forEach((button) => {
+        button.setAttribute(
+          'aria-pressed',
+          String(button.dataset.period === period),
+        )
       })
-    }),
-  )
+
+      const prices = root.querySelectorAll<HTMLElement>('.price')
+
+      prices.forEach((price) => {
+        const amount = price.querySelector<HTMLElement>('.amt')
+        const value = price.getAttribute(`data-${period}`)
+
+        if (amount && value !== null) {
+          amount.textContent = value
+        }
+      })
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const period = button.dataset.period
+
+        if (period === 'monthly' || period === 'yearly') {
+          updatePrices(period)
+        }
+      })
+    })
+  }
 </script>
 
 <style>
+  /* Selector de facturación */
   .toggle {
     margin: 2.2rem 0 2rem;
     display: inline-flex;
@@ -104,59 +171,76 @@ import { plans, allPlansInclude, currency } from '../data/content'
     border-radius: 999px;
     background: var(--snow);
   }
+
   .toggle button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
     border: 0;
     background: transparent;
     padding: 0.6rem 1.2rem;
     border-radius: 999px;
     font: 600 0.9rem var(--font-head);
     color: var(--muted);
+    cursor: pointer;
     transition: all 0.2s;
   }
+
   .toggle button[aria-pressed='true'] {
     background: #fff;
     color: var(--blue);
     box-shadow: var(--shadow-sm);
   }
+
   .toggle span {
     font-size: 0.68rem;
     color: var(--ok);
     margin-left: 0.3rem;
+    font-weight: 800;
   }
 
+  /* Tarjetas */
   .plans {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1.1rem;
     align-items: stretch;
   }
+
   .plan {
     position: relative;
-    display: grid;
-    gap: 1rem;
-    align-content: start;
-    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    align-items: stretch;
+    padding: 1.7rem;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: #fff;
     transition:
       transform 0.3s,
-      box-shadow 0.3s;
+      box-shadow 0.3s,
+      border-color 0.3s;
   }
+
   .plan:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-lg);
+    border-color: var(--blue);
   }
+
   .plan.featured {
     background: linear-gradient(160deg, var(--blue), var(--navy));
     border: 0;
     color: #cfd4ff;
     box-shadow: var(--shadow-lg);
   }
+
   .plan.featured h3,
   .plan.featured .price {
     color: #fff;
   }
+
   .pop {
     position: absolute;
     top: -12px;
@@ -170,17 +254,26 @@ import { plans, allPlansInclude, currency } from '../data/content'
     box-shadow: var(--shadow-sm);
     white-space: nowrap;
   }
-  h3 {
+
+  /* Nombre y descripción */
+  .plan-heading h3 {
     font-size: 1.4rem;
+    margin-bottom: 0.55rem;
   }
+
   .d {
     color: var(--muted);
-    font-size: 0.92rem;
-    min-height: 3.2em;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    min-height: 4.4em;
+    margin: 0;
   }
+
   .featured .d {
-    color: #b9c0f5;
+    color: #cfd4ff;
   }
+
+  /* Precio */
   .price {
     display: flex;
     align-items: baseline;
@@ -188,20 +281,25 @@ import { plans, allPlansInclude, currency } from '../data/content'
     color: var(--deep-blue);
     font-family: var(--font-head);
   }
+
   .cur {
     font-size: 1.4rem;
     font-weight: 600;
   }
+
   .amt {
     font-size: 3.2rem;
     line-height: 1;
     letter-spacing: -0.05em;
   }
+
   .per {
     font: 500 0.9rem var(--font-body);
     opacity: 0.7;
     margin-left: 0.2rem;
   }
+
+  /* Límite de productos */
   .limit {
     display: flex;
     align-items: center;
@@ -210,21 +308,112 @@ import { plans, allPlansInclude, currency } from '../data/content'
     border-radius: 12px;
     background: var(--blue-soft);
     color: var(--navy);
-    font-size: 0.95rem;
+    font-size: 0.9rem;
   }
+
+  .limit :global(svg) {
+    flex: none;
+  }
+
+  .limit b {
+    font-weight: 800;
+  }
+
   .featured .limit {
     background: rgb(255 255 255 / 0.14);
     color: #fff;
   }
-  .plan .btn {
-    margin-top: 0.4rem;
+
+  /* Beneficios */
+  .features-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding-top: 0.2rem;
+    flex: 1;
   }
+
+  .features-title {
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .featured .features-title {
+    color: #cfd4ff;
+  }
+
+  .plan-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 0;
+    margin: 0;
+  }
+
+  .plan-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: var(--text, var(--deep-blue));
+  }
+
+  .feature-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 21px;
+    height: 21px;
+    flex: 0 0 21px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+
+  .feature-check :global(svg) {
+    flex: none;
+  }
+
+  .featured .plan-features li {
+    color: #fff;
+  }
+
+  .featured .feature-check {
+    background: rgb(255 255 255 / 0.16);
+    color: #fff;
+  }
+
+  .feature-text {
+    min-width: 0;
+  }
+
+  /* Botón */
+  .plan .btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+
   .featured .btn-primary {
     background: #fff;
     color: var(--blue);
     box-shadow: none;
   }
 
+  .featured .btn-primary:hover {
+    background: #f0f2ff;
+  }
+
+  /* Funciones incluidas */
   .incl {
     margin-top: 2.5rem;
     padding: 2rem;
@@ -232,55 +421,163 @@ import { plans, allPlansInclude, currency } from '../data/content'
     background: var(--snow);
     border: 1px solid var(--line);
   }
+
   .incl h3 {
     font-size: 1.15rem;
-    margin-bottom: 1.1rem;
+    margin-bottom: 1.3rem;
+    text-align: center;
   }
+
   .incl ul {
     list-style: none;
     padding: 0;
     margin: 0;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.8rem 1.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
   }
+
   .incl li {
     display: flex;
-    gap: 0.6rem;
-    align-items: flex-start;
-    font-size: 0.95rem;
+    gap: 0.65rem;
+    align-items: center;
+    font-size: 0.9rem;
+    line-height: 1.5;
   }
+
   .incl li :global(svg) {
     color: var(--blue);
     flex: none;
-    margin-top: 0.15rem;
   }
+
+  /* Plan a medida */
   .ent {
-    margin-top: 1.5rem;
-    text-align: center;
-    color: var(--muted);
+    margin-top: 1.2rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.4rem;
+    border-radius: var(--radius);
+    background: #fff;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
   }
-  .ent a {
+
+  .ent-ic {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--blue-soft);
     color: var(--blue);
-    font-weight: 600;
+  }
+
+  .ent h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .ent p {
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.45;
+    max-width: 52ch;
+    margin: 0;
+  }
+
+  .ent-actions {
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+  }
+
+  .ent-actions .btn {
+    padding: 0.7rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .ent-mail {
+    font-size: 0.76rem;
+    color: var(--muted);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
 
-  @media (max-width: 1050px) {
+  .ent-mail:hover {
+    color: var(--blue);
+  }
+
+  /* Responsive: tablet */
+  @media (max-width: 1150px) {
     .plans {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.4rem;
     }
+
     .incl ul {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
+
+  @media (max-width: 860px) {
+    .ent {
+      grid-template-columns: auto 1fr;
+      gap: 0.9rem;
+    }
+
+    .ent-actions {
+      grid-column: 2;
+      justify-items: start;
+    }
+  }
+
+  /* Responsive: móvil */
   @media (max-width: 620px) {
     .plans {
       grid-template-columns: 1fr;
+      max-width: 480px;
+      margin-inline: auto;
     }
+
+    .plan {
+      padding: 1.5rem;
+    }
+
+    .d {
+      min-height: auto;
+    }
+
+    .incl {
+      padding: 1.5rem;
+    }
+
     .incl ul {
       grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+
+    .ent {
+      grid-template-columns: 1fr;
+      padding: 1.2rem;
+    }
+
+    .ent-actions {
+      grid-column: auto;
+      width: 100%;
+    }
+
+    .ent-actions .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .plan,
+    .toggle button {
+      transition: none;
     }
   }
 </style>
