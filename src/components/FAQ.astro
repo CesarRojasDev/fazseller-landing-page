@@ -3,19 +3,22 @@ import { faqs } from '../data/content';
 // Nota: name="faq" en <details> hace que al abrir una pregunta se cierre la anterior.
 ---
 <section class="section faq" id="faq">
-  <div class="container narrow">
-    <div class="section-head reveal">
-      <span class="eyebrow">FAQ</span>
-      <h2>Preguntas <span class="grad-text">frecuentes</span></h2>
-    </div>
+  <div class="container">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>Preguntas <span class="grad-text">frecuentes</span></h2>
+        <p>Resolvemos las dudas más comunes sobre planes, carga de productos y canales de venta.</p>
+      </div>
 
-    <div class="list">
-      {faqs.map((f, i) => (
-        <details class="reveal" name="faq" style={`--d:${i * 60}ms`}>
-          <summary>{f.q}<span class="pm" aria-hidden="true"></span></summary>
-          <p>{f.a}</p>
-        </details>
-      ))}
+      <div class="list">
+        {faqs.map((f, i) => (
+          <details class="reveal" name="faq" style={`--d:${i * 60}ms`}>
+            <summary>{f.q}<span class="pm" aria-hidden="true"></span></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
     </div>
   </div>
 
@@ -31,8 +34,29 @@ import { faqs } from '../data/content';
 </section>
 
 <style>
-  .narrow { max-width: 780px; }
-  .list { margin-top: 2rem; display: grid; gap: 0.6rem; }
+  /* Arriba: la sección anterior (Planes) ya aporta su padding inferior,
+     así que aquí no se duplica. Abajo: el mismo espacio hacia el CTA final. */
+  .faq {
+    padding-top: 0;
+  }
+
+  /* Mismo ancho que el CTA final (container), dos columnas */
+  .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .section-head {
+    position: sticky;
+    top: 7rem;
+  }
+
+  .list {
+    display: grid;
+    gap: 0.6rem;
+  }
 
   details {
     border: 1px solid var(--line);
@@ -55,7 +79,7 @@ import { faqs } from '../data/content';
     border-radius: 14px;
   }
   summary::-webkit-details-marker { display: none; }
-  summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 
   .pm { position: relative; width: 14px; height: 14px; flex: none; }
   .pm::before,
@@ -75,5 +99,16 @@ import { faqs } from '../data/content';
     padding: 0 1.25rem 1.2rem;
     color: var(--muted);
     font-size: 0.95rem;
+  }
+
+  @media (max-width: 860px) {
+    .wrap {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.6rem;
+    }
+
+    .section-head {
+      position: static;
+    }
   }
 </style>

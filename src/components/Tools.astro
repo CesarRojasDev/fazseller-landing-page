@@ -1,4 +1,3 @@
-
 ---
 import Icon from './Icon.astro';
 import { tools } from '../data/content';
@@ -17,6 +16,18 @@ const purchases = [
 ];
 
 const bars = [38, 58, 46, 74, 62, 90, 70];
+
+// Demo del catálogo (datos de ejemplo): versión compacta de la pantalla "Catálogos"
+const catalogs = [
+  { name: 'Catálogo principal', count: '48 productos', status: 'Publicado', tone: 'blue' },
+  { name: 'Nueva colección', count: '16 productos', status: 'Publicado', tone: 'violet' },
+  { name: 'Ofertas especiales', count: '12 productos', status: 'Borrador', tone: 'orange' },
+];
+
+// Compras y Ventas (tarjetas anchas) primero; el resto mantiene su orden
+const list = tools
+  .filter((t) => t.size !== 'sm')
+  .sort((a, b) => Number(b.size === 'wide') - Number(a.size === 'wide'));
 
 const has = (t: { title: string }, word: string) =>
   t.title.toLowerCase().includes(word);
@@ -37,9 +48,7 @@ const has = (t: { title: string }, word: string) =>
 
     <div class="bento">
       {
-        tools
-          .filter((t) => t.size !== 'sm')
-          .map((t, i) => (
+        list.map((t, i) => (
             <article
               class={`card ${t.size} reveal`}
               style={`--d:${i * 90}ms`}
@@ -80,10 +89,21 @@ const has = (t: { title: string }, word: string) =>
               </div>
 
               {t.size === 'lg' && (
-                <div class="demo" aria-hidden="true">
-                  <div class="pg"><i /><b /><b /></div>
-                  <div class="pg"><i /><b /><b /></div>
-                  <div class="pg"><i /><b /><b /></div>
+                <div class="cat" aria-hidden="true">
+                  {catalogs.map((c) => (
+                    <div class="mc">
+                      <div class={`mc-cover ${c.tone}`}>
+                        <Icon name="book" size={20} />
+                        <span class:list={['mc-badge', { draft: c.status === 'Borrador' }]}>
+                          {c.status}
+                        </span>
+                      </div>
+                      <div class="mc-body">
+                        <b>{c.name}</b>
+                        <small>{c.count}</small>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               )}
 
@@ -141,7 +161,7 @@ const has = (t: { title: string }, word: string) =>
         </span>
 
         <p>
-          Actualización de <strong>stock y precio</strong>,
+          Actualización de <strong>stock y precio</strong>,{' '}
           <strong>envío programado de catálogos</strong> y nuevas herramientas
           para tu e-commerce.
         </p>
@@ -202,14 +222,32 @@ const has = (t: { title: string }, word: string) =>
     box-shadow: var(--shadow-lg);
   }
 
+  /* Catálogos: ancho completo, texto a la izquierda y demo a la derecha */
   .card.lg {
-    grid-column: span 4;
-    grid-row: span 2;
-    grid-template-rows: auto auto auto 1fr;
+    grid-column: span 6;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    column-gap: clamp(1.2rem, 3vw, 2.2rem);
+    align-content: center;
   }
 
+  .card.lg .top {
+    grid-column: 1 / -1;
+  }
+
+  .card.lg .card-heading {
+    grid-column: 1;
+    align-self: center;
+  }
+
+  .card.lg .cat {
+    grid-column: 2;
+    align-self: center;
+    margin-top: 0;
+  }
+
+  /* Etiquetas y SKU: mitad y mitad */
   .card.md {
-    grid-column: span 2;
+    grid-column: span 3;
   }
 
   /* Cabecera */
@@ -254,47 +292,75 @@ const has = (t: { title: string }, word: string) =>
     max-width: 52ch;
   }
 
-  /* Demo: catálogos */
-  .demo {
-    align-self: end;
+  /* Demo: catálogos (versión compacta de la pantalla "Catálogos") */
+  .cat {
     margin-top: 0.4rem;
-    display: flex;
-    gap: 0.75rem;
-    padding: 1rem;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: var(--snow);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.7rem;
   }
 
-  .pg {
-    flex: 1;
+  .mc {
     min-width: 0;
     background: #fff;
     border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 0.6rem;
-    display: grid;
-    gap: 0.4rem;
+    border-radius: 12px;
+    overflow: hidden;
     box-shadow: var(--shadow-sm);
   }
 
-  .pg i {
-    display: block;
-    aspect-ratio: 4 / 3;
-    border-radius: 7px;
-    background: #e8ebff;
+  .mc-cover {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 56px;
+    color: rgb(255 255 255 / 0.9);
   }
 
-  .pg b {
-    height: 6px;
-    border-radius: 4px;
-    background: var(--line);
+  .mc-cover.blue {
+    background: linear-gradient(135deg, #2563eb, #1d3fd8);
   }
 
-  .pg b:last-child {
-    width: 55%;
-    background: var(--blue);
-    opacity: 0.6;
+  .mc-cover.violet {
+    background: linear-gradient(135deg, #7c3aed, #9333ea);
+  }
+
+  .mc-cover.orange {
+    background: linear-gradient(135deg, #f97316, #ea6a0a);
+  }
+
+  .mc-badge {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+    font: 600 0.6rem var(--font-body);
+    padding: 0.15rem 0.45rem;
+    border-radius: 999px;
+    background: #fff;
+    color: #12894f;
+  }
+
+  .mc-badge.draft {
+    color: #c2570c;
+  }
+
+  .mc-body {
+    display: grid;
+    gap: 0.1rem;
+    padding: 0.6rem 0.7rem 0.7rem;
+  }
+
+  .mc-body b {
+    font: 650 0.76rem var(--font-head);
+    color: var(--deep-blue);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mc-body small {
+    font: 500 0.68rem var(--font-body);
+    color: var(--muted);
   }
 
   /* Demo: etiquetas */
@@ -557,11 +623,29 @@ const has = (t: { title: string }, word: string) =>
     }
 
     .card.lg {
-      grid-template-rows: none;
+      grid-template-columns: minmax(0, 1fr);
     }
+
+    .card.lg .card-heading,
+    .card.lg .cat {
+      grid-column: 1;
+    }
+
+    .card.lg .cat {
+      margin-top: 0.4rem;
+    }
+
   }
 
   @media (max-width: 560px) {
+    .cat {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cat .mc:nth-child(3) {
+      display: none;
+    }
+
     .card {
       padding: 1.4rem;
     }

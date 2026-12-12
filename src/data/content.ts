@@ -28,19 +28,19 @@ export const tools = [
     size: 'sm',
   },
   {
-  title: 'Compras',
-  desc: 'Registra lo que compras a tus proveedores y mantén tu stock al día.',
-  icon: 'cart',
-  tag: 'Disponible',
-  size: 'wide',
-},
-{
-  title: 'Ventas',
-  desc: 'Anota cada venta y mira cuánto ganas, sin hojas de cálculo.',
-  icon: 'chart',
-  tag: 'Disponible',
-  size: 'wide',
-},
+    title: 'Compras',
+    desc: 'Registra lo que compras a tus proveedores y mantén tu stock al día.',
+    icon: 'cart',
+    tag: 'Disponible',
+    size: 'wide',
+  },
+  {
+    title: 'Ventas',
+    desc: 'Anota cada venta y mira cuánto ganas, sin hojas de cálculo.',
+    icon: 'chart',
+    tag: 'Disponible',
+    size: 'wide',
+  },
 ] as const
 
 export const steps = [
@@ -78,15 +78,31 @@ export const benefits = [
 ] as const
 
 export const faqs = [
-  { q: '¿Qué es FazSeller?', a: 'Herramientas para vendedores de e-commerce: generas catálogos, etiquetas y SKU en minutos, y pronto podrás actualizar stock y precio.' },
-  { q: '¿Tiene costo?', a: 'Puedes empezar gratis. Todos los planes incluyen todas las funcionalidades; solo cambia la cantidad de productos que gestionas.' },
-  { q: '¿Qué pasa si mi catálogo crece?', a: 'Puedes subir de plan en cualquier momento. Tus datos y configuraciones se conservan.' },
-  { q: '¿Necesito experiencia previa?', a: 'No. Las plantillas te guían paso a paso. Si ya vendes a escala, puedes personalizar formatos y trabajar en lote.' },
-  { q: '¿Cómo subo mis productos?', a: 'Puedes importar un archivo Excel o CSV, o registrarlos manualmente, como prefieras.' },
-  { q: '¿Con qué canales de venta puedo usarlo?', a: 'Los archivos que generas (catálogos, etiquetas y SKU) sirven para los principales marketplaces y tiendas. Estamos ampliando integraciones poco a poco.' },
-] as const;
-
-
+  {
+    q: '¿Qué es FazSeller?',
+    a: 'Herramientas para vendedores de e-commerce: generas catálogos, etiquetas y SKU en minutos, y pronto podrás actualizar stock y precio.',
+  },
+  {
+    q: '¿Tiene costo?',
+    a: 'Puedes empezar gratis. Todos los planes incluyen todas las funcionalidades; solo cambia la cantidad de productos que gestionas.',
+  },
+  {
+    q: '¿Qué pasa si mi catálogo crece?',
+    a: 'Puedes subir de plan en cualquier momento. Tus datos y configuraciones se conservan.',
+  },
+  {
+    q: '¿Necesito experiencia previa?',
+    a: 'No. Las plantillas te guían paso a paso. Si ya vendes a escala, puedes personalizar formatos y trabajar en lote.',
+  },
+  {
+    q: '¿Cómo subo mis productos?',
+    a: 'Puedes importar un archivo Excel o CSV, o registrarlos manualmente, como prefieras.',
+  },
+  {
+    q: '¿Sirve si vendo en marketplaces o tiendas online?',
+    a: 'Sí, vendas donde vendas. FazSeller es tu base de control: ordenas productos, precios y SKU en un solo lugar, imprimes etiquetas para tu almacén y compartes catálogos con tus clientes. No necesitas conectar ningún canal para usarlo.',
+  },
+] as const
 
 export const currency = 'S/'
 
