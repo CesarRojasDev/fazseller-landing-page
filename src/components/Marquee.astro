@@ -1,21 +1,20 @@
 ---
 const items = [
-  'Ripley',
+  'Tu tienda propia',
+  'Mercado Libre',
   'Falabella',
+  'Ripley',
   'Real Plaza',
   'Shopstar',
-  'Mercado Libre',
-  'Amazon',
-  'Rappi',
   'VTEX',
   'WooCommerce',
-  'eBay',
-  'TikTok Shop',
-  'Tu tienda propia',
+  'Amazon',
 ];
 ---
-<section class="mq" aria-label="Canales donde puedes usar tus archivos">
-  <p class="label reveal"><span>Úsalo en los canales donde ya vendes</span></p>
+<section class="mq" aria-labelledby="channels-title">
+  <h2 id="channels-title" class="label">
+    <span>Tu tienda propia o tus marketplaces, un solo control</span>
+  </h2>
   <div class="track">
     <ul class="row">
       {items.map((i) => <li>{i}</li>)}

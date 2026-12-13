@@ -9,12 +9,12 @@ const cartPath =
 const salesPath = 'M4 19V5M4 19h16M8 15l3.5-4 3 2.5L20 7'
 
 const floaters = [
-  { icon: 'book', label: 'Catálogos', cls: 'f1' },
-  { icon: 'label', label: 'Etiquetas', cls: 'f2' },
-  { path: cartPath, label: 'Compras', cls: 'f5' },
-  { path: salesPath, label: 'Ventas', cls: 'f6' },
-  { icon: 'barcode', label: 'SKU', cls: 'f3' },
-  { icon: 'sync', label: 'Stock y precio', cls: 'f4', soon: true },
+  { icon: 'book', label: 'Catálogos', key: 'catalog', cls: 'f1' },
+  { icon: 'label', label: 'Etiquetas', key: 'labels', cls: 'f2' },
+  { path: cartPath, label: 'Compras', key: 'cart', cls: 'f5' },
+  { path: salesPath, label: 'Ventas', key: 'sales', cls: 'f6' },
+  { icon: 'barcode', label: 'SKU', key: 'sku', cls: 'f3' },
+  { icon: 'sync', label: 'Stock y precio', key: 'stock', cls: 'f4', soon: true },
 ]
 ---
 
@@ -56,28 +56,200 @@ const floaters = [
     </div>
 
     <div class='visual reveal' style='--d:200ms' aria-hidden='true'>
-      <div class='plate'>
-        <div class='core'>
-          <svg width='84' height='84' viewBox='0 0 40 40' fill='none'>
-            <path d='M25 2 6 23h11l-4 15L34 15H22z' fill='url(#hg)'></path>
-            <defs>
-              <linearGradient
-                id='hg'
-                x1='6'
-                y1='2'
-                x2='34'
-                y2='38'
-                gradientUnits='userSpaceOnUse'
-              >
-                <stop stop-color='#5a6bff'></stop>
-                <stop offset='1' stop-color='#1313F2'></stop>
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-      </div>
+      <svg class='lines' viewBox='0 0 520 520' fill='none'>
+        <path
+          d='M260 260 120 90M260 260 410 90M260 260 70 260M260 260 450 260M260 260 110 430M260 260 420 440'
+          stroke='#1313F2'
+          stroke-opacity='.25'
+          stroke-dasharray='4 6'
+        ></path>
+      </svg>
+      <svg class='art' viewBox='0 0 520 520' fill='none'>
+        <defs>
+          <linearGradient id='g-blue' x1='0' y1='0' x2='1' y2='1'>
+            <stop stop-color='#6675ff' /><stop offset='1' stop-color='#1313f2' />
+          </linearGradient>
+          <linearGradient id='g-desk' x1='0' y1='0' x2='0' y2='1'>
+            <stop stop-color='#ffffff' /><stop offset='1' stop-color='#e7e9ff' />
+          </linearGradient>
+          <radialGradient id='g-shadow'>
+            <stop stop-color='#1313f2' stop-opacity='.22' />
+            <stop offset='1' stop-color='#1313f2' stop-opacity='0' />
+          </radialGradient>
+        </defs>
+
+        <!-- Piso -->
+        <ellipse cx='260' cy='446' rx='225' ry='52' fill='url(#g-shadow)' />
+        <path d='M55 420 260 368 465 420 260 476z' fill='#eef0ff' />
+        <path d='M55 420 260 476v12L55 432z' fill='#cdd2fb' />
+        <path d='M465 420 260 476v12l205-56z' fill='#b9c0f8' />
+
+        <!-- FONDO -->
+        <g class='layer' style='--z:0.35'>
+          <!-- Repisa con stock -->
+          <g class='obj' data-g='stock' style='--delay:0.15s'>
+            <path d='M98 196v196M182 196v196' stroke='#8f97d6' stroke-width='5' />
+            <path d='M92 246h96M92 310h96' stroke='#6d76c4' stroke-width='7' stroke-linecap='round' />
+            <rect x='102' y='214' width='34' height='29' fill='#dcaa6c' />
+            <path d='M136 214l9-7v29l-9 7z' fill='#b9844a' />
+            <path d='M102 214l9-7h34l-9 7z' fill='#f0cb95' />
+            <rect x='115' y='214' width='8' height='29' fill='#f6dcae' />
+            <rect x='152' y='219' width='22' height='24' rx='4' fill='#f08a12' />
+            <rect x='157' y='212' width='12' height='8' rx='2' fill='#0f1230' />
+            <rect x='103' y='275' width='18' height='32' rx='5' fill='#5a6bff' />
+            <rect x='125' y='282' width='18' height='25' rx='5' fill='#12a66a' />
+            <rect x='148' y='270' width='30' height='37' rx='3' fill='#dcaa6c' />
+            <rect x='159' y='270' width='8' height='37' fill='#f6dcae' />
+          </g>
+
+          <!-- Pantalla de ventas -->
+          <g class='obj' data-g='sales' style='--delay:0.275s'>
+            <rect x='327' y='157' width='124' height='92' rx='12' fill='#b9c0f8' />
+            <rect x='320' y='151' width='124' height='92' rx='12' fill='#fff' stroke='#1313f2' stroke-width='3' />
+            <rect x='332' y='163' width='46' height='7' rx='3.5' fill='#0f1230' />
+            <rect x='332' y='175' width='28' height='5' rx='2.5' fill='#c4c9fb' />
+            <g fill='url(#g-blue)'>
+              <rect class='grow' x='336' y='211' width='14' height='20' rx='3' style='--i:0' />
+              <rect class='grow' x='358' y='201' width='14' height='30' rx='3' style='--i:1' />
+              <rect class='grow' x='380' y='192' width='14' height='39' rx='3' style='--i:2' />
+              <rect class='grow' x='402' y='180' width='14' height='51' rx='3' style='--i:3' />
+            </g>
+            <path class='trend' pathLength='1' d='M338 200l24-12 20 5 42-29m-14-1h15v14' stroke='#12a66a' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' />
+          </g>
+        </g>
+
+        <!-- VENDEDOR -->
+        <g class='layer' style='--z:0.6'>
+          <g class='person' style='--delay:0.05s'>
+            <!-- silla -->
+            <rect x='208' y='222' width='104' height='140' rx='30' fill='#2b2f5c' />
+            <rect x='218' y='232' width='84' height='120' rx='24' fill='#383d73' />
+            <!-- torso -->
+            <path d='M205 352v-56c0-30 22-47 55-47s55 17 55 47v56z' fill='url(#g-blue)' />
+            <path d='M243 250l17 22 17-22-8-6h-18z' fill='#fff' />
+            <path d='M260 272v70' stroke='#fff' stroke-opacity='.35' stroke-width='2' />
+            <!-- cuello y cabeza -->
+            <path d='M247 226h26v24c-6 12-20 12-26 0z' fill='#d99a73' />
+            <ellipse cx='225' cy='205' rx='7' ry='10' fill='#e8ac83' />
+            <ellipse cx='295' cy='205' rx='7' ry='10' fill='#e8ac83' />
+            <path d='M226 192c0-25 14-40 34-40s34 15 34 40v14c0 26-18 41-34 41s-34-15-34-41z' fill='#f1bb91' />
+            <!-- barba corta -->
+            <path d='M227 208c2 27 18 40 33 40s31-13 33-40c-6 14-10 16-17 15-6-4-10-5-16-5s-10 1-16 5c-7 1-11-1-17-15z' fill='#4a2f27' />
+            <path d='M249 228q11 9 22 0z' fill='#fff' />
+            <!-- cabello -->
+            <path d='M224 204c-9-40 9-60 37-60 14 0 20 4 24 8 12 4 17 20 11 52-3-17-5-25-12-31-14 7-35 8-51 3-5 6-7 14-9 28z' fill='#2c1b16' />
+            <path d='M239 193q7-4 14 0M267 193q7-4 14 0' stroke='#2c1b16' stroke-width='3.5' stroke-linecap='round' />
+            <g class='eyes' fill='#0f1230'>
+              <circle cx='246' cy='203' r='3.6' />
+              <circle cx='274' cy='203' r='3.6' />
+            </g>
+            <path d='M260 204l-3 12h6' stroke='#c9855e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' />
+          </g>
+        </g>
+
+        <!-- ESCRITORIO Y OBJETOS -->
+        <g class='layer' style='--z:0.85'>
+          <path d='M122 368h14v62h-14zM384 368h14v62h-14z' fill='#8f97d6' />
+          <rect x='150' y='370' width='220' height='38' rx='4' fill='#c4c9fb' />
+          <path d='M118 334h284l26 32H92z' fill='url(#g-desk)' />
+          <path d='M92 366h336v13H92z' fill='#aab2f5' />
+
+          <!-- brazos y laptop -->
+          <g class='person' style='--delay:0.05s'>
+            <g class='arm left-arm'>
+              <path d='M216 286q-30 30-22 58l30 6' stroke='#2a35f5' stroke-width='22' stroke-linecap='round' stroke-linejoin='round' />
+              <ellipse cx='231' cy='350' rx='12' ry='8' fill='#f1bb91' />
+            </g>
+            <g class='arm right-arm'>
+              <path d='M304 286q30 30 22 58l-30 6' stroke='#2a35f5' stroke-width='22' stroke-linecap='round' stroke-linejoin='round' />
+              <ellipse cx='289' cy='350' rx='12' ry='8' fill='#f1bb91' />
+            </g>
+            <path d='M222 293h76l-6 58h-64z' fill='#3b4070' />
+            <path d='M226 297h68l-5 50h-58z' fill='#4b518a' />
+            <path d='M263 309l-13 17h8l-3 13 14-18h-8z' fill='#fff' />
+            <path d='M222 351h76l5 7h-86z' fill='#2b2f5c' />
+          </g>
+
+          <!-- Catálogo en tablet -->
+          <g class='obj' data-g='catalog' style='--delay:0.375s'>
+            <rect x='130' y='288' width='54' height='66' rx='7' fill='#0f1230' transform='rotate(-7 157 321)' />
+            <g transform='rotate(-7 157 321)'>
+              <rect x='134' y='293' width='46' height='56' rx='3' fill='#fff' />
+              <rect x='139' y='298' width='36' height='6' rx='3' fill='#1313f2' />
+              <path d='M139 309h16v15h-16zM159 327h16v15h-16z' fill='#ffd08a' />
+              <path d='M159 309h16v15h-16z' fill='#8f9bff' />
+              <path d='M139 327h16v15h-16z' fill='#dfe2ff' />
+            </g>
+          </g>
+
+          <!-- Impresora de etiquetas -->
+          <g class='obj' data-g='labels' style='--delay:0.475s'>
+            <rect x='334' y='320' width='56' height='34' rx='8' fill='#2b2f5c' />
+            <path d='M338 320l6-9h36l6 9z' fill='#4b518a' />
+            <rect x='343' y='336' width='38' height='5' rx='2.5' fill='#0f1230' />
+            <circle cx='381' cy='328' r='3' fill='#12a66a' />
+            <g class='printed'>
+              <rect x='345' y='339' width='34' height='38' rx='3' fill='#fff' stroke='#c4c9fb' />
+              <path d='M350 346v18M354 346v18M356 346v18M361 346v18M366 346v18M368 346v18M373 346v18' stroke='#0f1230' stroke-width='1.6' />
+              <rect x='351' y='368' width='22' height='3' rx='1.5' fill='#0f1230' />
+            </g>
+          </g>
+
+          <!-- taza -->
+          <g>
+            <rect x='310' y='327' width='16' height='21' rx='4' fill='#f08a12' />
+            <path d='M326 332q9 5 0 11' stroke='#f08a12' stroke-width='3' />
+          </g>
+        </g>
+
+        <!-- FRENTE -->
+        <g class='layer' style='--z:1.2'>
+          <!-- Carrito de compras -->
+          <g class='obj' data-g='cart' style='--delay:0.575s' transform='translate(30 2)'>
+            <rect x='108' y='374' width='30' height='30' fill='#8f9bff' />
+            <rect x='119' y='374' width='8' height='30' fill='#dfe2ff' />
+            <rect x='136' y='384' width='24' height='22' fill='#dcaa6c' />
+            <path d='M78 386h14l14 44h52l12-36H95' stroke='#0f1230' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' />
+            <path d='M101 408h64M115 395l6 34M135 395v34M154 395l-5 34' stroke='#0f1230' stroke-width='2.5' />
+            <path d='M74 386h14' stroke='#f08a12' stroke-width='8' stroke-linecap='round' />
+            <g fill='#cfd3f5' stroke='#0f1230' stroke-width='5'>
+              <circle cx='113' cy='443' r='7' /><circle cx='152' cy='443' r='7' />
+            </g>
+          </g>
+
+          <!-- Cajas listas para enviar -->
+          <g class='obj' data-g='stock' style='--delay:0.65s'>
+            <rect x='348' y='402' width='68' height='48' fill='#dcaa6c' />
+            <path d='M416 402l20-13v48l-20 13z' fill='#b9844a' />
+            <path d='M348 402l20-13h68l-20 13z' fill='#f0cb95' />
+            <path d='M376 402l20-13h12l-20 13v48h-12z' fill='#f6dcae' />
+            <rect x='368' y='363' width='44' height='32' fill='#d9a566' />
+            <path d='M412 363l13-9v32l-13 9z' fill='#b07c43' />
+            <path d='M368 363l13-9h44l-13 9z' fill='#ecc68e' />
+            <rect x='385' y='363' width='9' height='32' fill='#f6dcae' />
+          </g>
+
+          <!-- SKU: etiqueta en la caja -->
+          <g class='obj' data-g='sku' style='--delay:0.75s'>
+            <rect x='353' y='418' width='36' height='24' rx='3' fill='#fff' />
+            <path d='M358 422v11M361 422v11M366 422v11M368 422v11M373 422v11M378 422v11M381 422v11' stroke='#0f1230' stroke-width='1.6' />
+            <rect x='360' y='436' width='22' height='2.5' fill='#0f1230' />
+          </g>
+
+          <!-- Etiqueta de precio -->
+          <g class='obj' data-g='labels' style='--delay:0.825s'>
+            <g class='bobbing'>
+              <g transform='rotate(-10 190 160)'>
+                <path d='M156 160l17-18h48a5 5 0 0 1 5 5v26a5 5 0 0 1-5 5h-48z' fill='#f08a12' />
+                <circle cx='171' cy='160' r='3.5' fill='#fff' />
+                <text x='200' y='167' text-anchor='middle' fill='#fff' font-size='19' font-weight='800'>S/49</text>
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>
       {floaters.map((f) => (
-        <div class={`float ${f.cls}`}>
+        <div class={`float ${f.cls}`} data-key={f.key}>
           <span class='ic'>
             {f.icon ? (
               <Icon name={f.icon} size={22} />
@@ -97,23 +269,106 @@ const floaters = [
           {f.soon && <em>Pronto</em>}
         </div>
       ))}
-      <svg class='lines' viewBox='0 0 520 520' fill='none'>
-        <path
-          d='M260 260 120 90M260 260 410 90M260 260 70 260M260 260 450 260M260 260 110 430M260 260 420 440'
-          stroke='#1313F2'
-          stroke-opacity='.25'
-          stroke-dasharray='4 6'
-        ></path>
-      </svg>
     </div>
   </div>
 </section>
+
+<script>
+  // Parallax suave: las capas siguen el mouse
+  const hero = document.querySelector<HTMLElement>('.hero')
+  const art = hero?.querySelector<SVGElement>('.art')
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+  if (hero && art) {
+    let frame = 0
+    let x = 0
+    let y = 0
+
+    const move = () => {
+      frame = 0
+      const r = hero.getBoundingClientRect()
+      art.style.setProperty('--px', `${((x - r.left) / r.width - 0.5) * 18}`)
+      art.style.setProperty('--py', `${((y - r.top) / r.height - 0.5) * 10}`)
+    }
+
+    hero.addEventListener(
+      'pointermove',
+      (e) => {
+        if (calm.matches || e.pointerType !== 'mouse') return
+        x = e.clientX
+        y = e.clientY
+        frame ||= requestAnimationFrame(move)
+      },
+      { passive: true },
+    )
+    hero.addEventListener('pointerleave', () => {
+      cancelAnimationFrame(frame)
+      frame = 0
+      art.style.removeProperty('--px')
+      art.style.removeProperty('--py')
+    })
+  }
+
+  // Fuera de pantalla se pausan todas las animaciones (ahorra batería y CPU)
+  if (hero) {
+    new IntersectionObserver((entries) => {
+      const last = entries[entries.length - 1]
+      hero.classList.toggle('paused', !last.isIntersecting)
+    }).observe(hero)
+  }
+
+  // La entrada arranca cuando la escena se ve en pantalla
+  const visual = document.querySelector<HTMLElement>('.hero .visual')
+
+  if (visual) {
+    const seen = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        visual.classList.add('build')
+        seen.disconnect()
+      },
+      { threshold: 0.35 },
+    )
+    seen.observe(visual)
+
+    // Cada insignia resalta sus objetos
+    const badges = visual.querySelectorAll<HTMLElement>('.float')
+    const objects = visual.querySelectorAll<SVGElement>('.obj[data-g]')
+    let current = ''
+
+    const show = (key: string) => {
+      current = key
+      visual.classList.toggle('focus', key !== '')
+      badges.forEach((b) => b.classList.toggle('on', b.dataset.key === key))
+      objects.forEach((o) =>
+        o.classList.toggle('on', o.dataset.g!.split(' ').includes(key)),
+      )
+    }
+
+    badges.forEach((badge) => {
+      const key = badge.dataset.key!
+      badge.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse') show(key)
+      })
+      badge.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'mouse') show('')
+      })
+      // En celular: un toque activa y otro desactiva
+      badge.addEventListener('pointerup', (e) => {
+        if (e.pointerType !== 'mouse') show(current === key ? '' : key)
+      })
+    })
+  }
+</script>
 
 <style>
   .hero {
     position: relative;
     padding-block: clamp(3rem, 7vw, 6rem) clamp(4rem, 8vw, 7rem);
     overflow: hidden;
+  }
+  .hero.paused :global(*) {
+    animation-play-state: paused !important;
   }
   .mesh {
     position: absolute;
@@ -124,10 +379,10 @@ const floaters = [
     max-height: 900px;
     background: radial-gradient(
       closest-side,
-      rgb(19 19 242 / 0.28),
-      transparent 70%
+      rgb(19 19 242 / 0.24),
+      rgb(19 19 242 / 0.1) 45%,
+      transparent 85%
     );
-    filter: blur(30px);
     animation: drift 14s ease-in-out infinite alternate;
   }
   .grid-bg {
@@ -263,26 +518,79 @@ const floaters = [
     width: 100%;
     height: 100%;
   }
-  .plate {
+  .art {
     position: absolute;
-    inset: 22%;
-    border-radius: 34px;
-    background: linear-gradient(145deg, #fff, #eef0ff);
-    box-shadow:
-      var(--shadow-lg),
-      inset 0 0 0 1px rgb(19 19 242 / 0.12),
-      inset 0 -14px 30px rgb(19 19 242 / 0.08);
-    transform: perspective(900px) rotateX(18deg) rotateZ(-8deg);
-    display: grid;
-    place-items: center;
-    animation: bob 6s ease-in-out infinite;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    font-family: var(--font-head);
   }
-  .core {
-    transform: rotateZ(8deg);
-    filter: drop-shadow(0 14px 18px rgb(19 19 242 / 0.35));
+
+  /* Profundidad: cada capa se mueve distinto con el mouse */
+  .layer {
+    translate: calc(var(--px, 0) * var(--z) * 1px)
+      calc(var(--py, 0) * var(--z) * 1px);
+    transition: translate 0.4s ease-out;
   }
+
+  /* Vida: parpadeo, tecleo, impresión y etiqueta flotante */
+  .eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: blink 4.5s infinite;
+  }
+  .arm {
+    animation: type 0.9s ease-in-out infinite alternate;
+  }
+  .right-arm {
+    animation-delay: -0.9s;
+  }
+  .printed {
+    animation: print 3.5s ease-in-out infinite;
+  }
+  .bobbing {
+    animation: bob 5s ease-in-out infinite;
+  }
+
+  /* Entrada armada */
+  .visual.build .obj,
+  .visual.build .person {
+    animation: drop 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) var(--delay)
+      backwards;
+  }
+  .visual.build .grow {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: grow 0.4s ease-out calc(0.6s + var(--i) * 0.08s) backwards;
+  }
+  .visual.build .trend {
+    stroke-dasharray: 1;
+    animation: draw 0.5s ease-out 0.95s backwards;
+  }
+
+  /* Insignias conectadas con sus objetos */
+  .obj {
+    transition:
+      translate 0.35s ease,
+      opacity 0.3s ease,
+      filter 0.3s ease;
+  }
+  .visual.focus .obj:not(.on) {
+    opacity: 0.2;
+  }
+  .visual.focus .obj.on {
+    translate: 0 -10px;
+    filter: drop-shadow(0 10px 10px rgb(19 19 242 / 0.4));
+  }
+
   .float {
     position: absolute;
+    z-index: 2;
+    cursor: pointer;
+    transition:
+      border-color 0.25s ease,
+      scale 0.25s ease;
     display: flex;
     align-items: center;
     gap: 0.6rem;
@@ -349,6 +657,57 @@ const floaters = [
     animation-delay: -3s;
   }
 
+  .float.on {
+    border-color: #1313f2;
+    scale: 1.07;
+  }
+
+  @keyframes drop {
+    from {
+      opacity: 0;
+      translate: 0 -60px;
+    }
+  }
+  @keyframes grow {
+    from {
+      scale: 1 0;
+    }
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes blink {
+    0%,
+    94%,
+    100% {
+      scale: 1 1;
+    }
+    97% {
+      scale: 1 0.1;
+    }
+  }
+  @keyframes type {
+    to {
+      translate: 0 -2.5px;
+    }
+  }
+  @keyframes print {
+    0% {
+      translate: 0 -10px;
+      opacity: 0;
+    }
+    25%,
+    90% {
+      translate: 0 0;
+      opacity: 1;
+    }
+    100% {
+      translate: 0 4px;
+      opacity: 0;
+    }
+  }
   @keyframes bob {
     0%,
     100% {
@@ -370,6 +729,10 @@ const floaters = [
     }
     .visual {
       max-width: 440px;
+    }
+    .float {
+      backdrop-filter: none;
+      background: rgb(255 255 255 / 0.97);
     }
     .f2 {
       right: 0;
@@ -409,9 +772,21 @@ const floaters = [
 
   @media (prefers-reduced-motion: reduce) {
     .mesh,
-    .plate,
-    .float {
+    .float,
+    .eyes,
+    .arm,
+    .printed,
+    .bobbing,
+    .visual.build .obj,
+    .visual.build .person,
+    .visual.build .grow,
+    .visual.build .trend {
       animation: none;
+    }
+    .layer,
+    .obj,
+    .float {
+      transition: none;
     }
     .cta,
     .ghost,
